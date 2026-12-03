@@ -29,7 +29,9 @@ function createDayInfo(
       ? "naZadanie"
       : workHoliday.status
         ? "wypoczynkowy"
-        : null;
+        : birthday.status
+          ? "urodzinowy"
+          : null;
   const vacationLabel = vacationTypes[vacationType]?.label;
   const showVacationSalary =
     !vacation.status ||
@@ -110,7 +112,7 @@ function createDayInfo(
         : ``
     }
     ${
-      birthday.status
+      birthday.status && vacationType !== "urodzinowy"
         ? `
         <tr>
           <td>вихідний до ДН 🎂🎈</td>

@@ -37,7 +37,9 @@ function setTodayDate(today) {
       ? "naZadanie"
       : today.workHoliday?.status
         ? "wypoczynkowy"
-        : null;
+        : today.birthday?.status
+          ? "urodzinowy"
+          : null;
   if (vacationType) {
     document.querySelector("#vacationGroup").checked = true;
     const vacationTypeInput = Array.from(form.elements).find(

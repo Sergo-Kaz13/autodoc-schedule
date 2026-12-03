@@ -13,6 +13,12 @@ const vacationTypes = Object.freeze({
     paymentRate: 100,
     paymentBasis: "salary",
   },
+  urodzinowy: {
+    dayStatus: "birthday",
+    label: "Urlop urodzinowy",
+    paymentRate: 100,
+    paymentBasis: "salary",
+  },
   macierzynski: {
     dayStatus: "maternityLeave",
     label: "Urlop macierzyński",
