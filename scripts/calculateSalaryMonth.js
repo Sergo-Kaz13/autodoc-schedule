@@ -21,6 +21,8 @@ function calculateSalaryMonth(
     sumWorkHolidayPrice: 0,
     sumLeaveOnRequestPrice: 0,
     sumHospitalPrice: 0,
+    sumBloodDonationPrice: 0,
+    sumBloodDonationRestPrice: 0,
   };
   const time = calculateTimeMonth(activeMonth);
 
@@ -40,6 +42,16 @@ function calculateSalaryMonth(
     rate,
     1,
     0.5
+  );
+  salary.sumBloodDonationPrice = sumSalaryHoursType(
+    time.bloodDonationTime,
+    rate,
+    8
+  );
+  salary.sumBloodDonationRestPrice = sumSalaryHoursType(
+    time.bloodDonationRestTime,
+    rate,
+    8
   );
 
   if (hospitalRate) {

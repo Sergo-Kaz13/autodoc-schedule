@@ -119,6 +119,12 @@ export function showSchedule(schedule, year, month, selectedDayIndices = new Set
         case "birthday":
           div.classList.add("scheduleItem", "scheduleItemBirthday");
           break;
+        case "bloodDonation":
+          div.classList.add("scheduleItem", "scheduleItemBloodDonation");
+          break;
+        case "bloodDonationRest":
+          div.classList.add("scheduleItem", "scheduleItemBloodDonationRest");
+          break;
       }
 
       return div;

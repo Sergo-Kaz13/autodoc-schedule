@@ -90,6 +90,8 @@ const showMonthInfo = (schedule) => {
         sumSalaryMonth.sumWorkHolidayPrice +
         sumSalaryMonth.sumLeaveOnRequestPrice +
         sumSalaryMonth.sumHospitalPrice +
+        sumSalaryMonth.sumBloodDonationPrice +
+        sumSalaryMonth.sumBloodDonationRestPrice +
         premiumPay
       ).toFixed(2)
     ) || 0;

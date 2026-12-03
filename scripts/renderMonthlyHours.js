@@ -10,6 +10,10 @@ function renderMonthlyHours(month) {
   const workHolidayTime = document.querySelector(".workHolidayTime");
   const leaveOnRequestTime = document.querySelector(".leaveOnRequestTime");
   const hospitalTime = document.querySelector(".hospitalTime");
+  const bloodDonationTime = document.querySelector(".bloodDonationTime");
+  const bloodDonationRestTime = document.querySelector(
+    ".bloodDonationRestTime"
+  );
   const allWorkTime = document.querySelector(".hoursWorked");
 
   const allTime = calculateTimeMonth(month);
@@ -29,6 +33,8 @@ function renderMonthlyHours(month) {
   workHolidayTime.textContent = allTime.workHolidayTime;
   leaveOnRequestTime.textContent = allTime.leaveOnRequestTime;
   hospitalTime.textContent = allTime.hospitalTime;
+  bloodDonationTime.textContent = allTime.bloodDonationTime;
+  bloodDonationRestTime.textContent = allTime.bloodDonationRestTime;
   allWorkTime.textContent = sumWorkTime;
 }
 

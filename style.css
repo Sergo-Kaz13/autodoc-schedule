@@ -248,7 +248,9 @@ select {
 .scheduleItemWorkHoliday,
 .scheduleItemLeaveOnRequest,
 .scheduleItemL4,
-.scheduleItemBirthday {
+.scheduleItemBirthday,
+.scheduleItemBloodDonation,
+.scheduleItemBloodDonationRest {
   font-weight: 700;
   color: #333;
 }
@@ -351,6 +353,34 @@ select {
 .scheduleItemBirthday::after {
   content: "🎂";
   text-align: center;
+}
+
+.scheduleItemBloodDonation {
+  background: #8b5cf6;
+  color: #fff;
+}
+
+.scheduleItemBloodDonation .blockData {
+  color: #fff;
+}
+
+.scheduleItemBloodDonation::after {
+  content: "здача крові";
+  text-align: center;
+  font-size: 8px;
+  font-weight: 700;
+}
+
+.scheduleItemBloodDonationRest {
+  background: #14b8a6;
+  color: #083344;
+}
+
+.scheduleItemBloodDonationRest::after {
+  content: "після здачі крові";
+  text-align: center;
+  font-size: 7px;
+  font-weight: 700;
 }
 
 .backshift {

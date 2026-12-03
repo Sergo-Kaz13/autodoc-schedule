@@ -15,7 +15,9 @@ function createDayInfo(
   workHoliday,
   dayInfo,
   monthInfoStr,
-  salaryDay
+  salaryDay,
+  bloodDonation = { status: false },
+  bloodDonationRest = { status: false }
 ) {
   return `
   <thead>
@@ -115,6 +117,26 @@ function createDayInfo(
         ? `
         <tr>
           <td>лікарняний</td>
+          <td></td>
+        </tr>
+      `
+        : ``
+    }
+    ${
+      bloodDonation.status
+        ? `
+        <tr>
+          <td>день здачі крові</td>
+          <td></td>
+        </tr>
+      `
+        : ``
+    }
+    ${
+      bloodDonationRest.status
+        ? `
+        <tr>
+          <td>вихідний після здачі крові</td>
           <td></td>
         </tr>
       `

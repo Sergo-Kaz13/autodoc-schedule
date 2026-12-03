@@ -1,0 +1,165 @@
+"use strict";
+
+import sumSalaryDay from "./sumSalaryDay.js";
+import createDayInfo from "./createDayInfo.js";
+import modalUrlopInfo from "./modalUrlopInfo.js";
+import setTodayDate from "./setTodayDate.js";
+import applyDayForm from "./applyDayForm.js";
+import getScheduleLimitMessage from "./getScheduleLimitMessage.js";
+
+function initializeDayEditor({
+  state,
+  form,
+  modalWindow,
+  dayInfoTable,
+  scrollModal,
+  persistSchedule,
+  renderSchedule,
+  resetSelection,
+}) {
+  let editingDayIndices = [];
+
+  function openDayEditor(dayIndices) {
+    editingDayIndices = dayIndices;
+    const month = state.schedule[state.year].months[state.month];
+    const firstDay = month.days[dayIndices[0] - 1];
+    form.reset();
+
+    if (dayIndices.length === 1) {
+      const {
+        addHours100,
+        addHours120,
+        addHours50,
+        backshift,
+        birthday,
+        bloodDonation = { status: false },
+        bloodDonationRest = { status: false },
+        higherPower,
+        holiday,
+        hospital,
+        leaveOnRequest,
+        weekend,
+        workDay,
+        workHoliday,
+      } = firstDay.dayInfo;
+      const { rate, vacationPay, hospitalRate } = month;
+      const salaryDay = sumSalaryDay(
+        addHours100,
+        addHours120,
+        addHours50,
+        birthday,
+        higherPower,
+        hospital,
+        leaveOnRequest,
+        workDay,
+        workHoliday,
+        rate,
+        vacationPay,
+        hospitalRate,
+        bloodDonation,
+        bloodDonationRest
+      ).toFixed(2);
+      const dayInfo =
+        dayIndices[0] < 10 ? "0" + dayIndices[0] : dayIndices[0];
+      const monthInfo = state.month + 1;
+      const monthInfoStr =
+        monthInfo < 10 ? "0" + monthInfo : monthInfo;
+
+      dayInfoTable.innerHTML = createDayInfo(
+        addHours100,
+        addHours120,
+        addHours50,
+        backshift,
+        birthday,
+        higherPower,
+        holiday,
+        hospital,
+        leaveOnRequest,
+        weekend,
+        workDay,
+        workHoliday,
+        dayInfo,
+        monthInfoStr,
+        salaryDay,
+        bloodDonation,
+        bloodDonationRest
+      );
+    } else {
+      const selectedDates = dayIndices
+        .map((day) => `${day}.${String(state.month + 1).padStart(2, "0")}`)
+        .join(", ");
+      dayInfoTable.innerHTML = `
+        <thead><tr><th>Зміни для ${dayIndices.length} днів</th></tr></thead>
+        <tbody><tr><td>${selectedDates}</td></tr></tbody>
+      `;
+    }
+
+    modalWindow.classList.add("listItemsShow");
+    document.body.style.overflow = "hidden";
+    document.body.style.position = "fixed";
+    scrollModal.scrollTop = 0;
+    setTodayDate(firstDay.dayInfo);
+  }
+
+  function closeDayEditor() {
+    modalWindow.classList.remove("listItemsShow");
+    document.body.style.overflow = "auto";
+    document.body.style.position = "";
+    editingDayIndices = [];
+    form.reset();
+  }
+
+  modalWindow.addEventListener("click", (event) => {
+    const target = event.target;
+    if (
+      target instanceof Element &&
+      (target.classList.contains("btnClose") ||
+        target.classList.contains("listItemsBlock"))
+    ) {
+      closeDayEditor();
+    }
+  });
+
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const values = Object.fromEntries(new FormData(form).entries());
+    if (!editingDayIndices.length) return;
+
+    const candidateSchedule = JSON.parse(JSON.stringify(state.schedule));
+    editingDayIndices.forEach((dayIndex) => {
+      applyDayForm(
+        candidateSchedule[state.year].months[state.month].days[dayIndex - 1],
+        values
+      );
+    });
+
+    const limitMessage = getScheduleLimitMessage(
+      state.schedule,
+      candidateSchedule,
+      state.year,
+      values.statusDay
+    );
+    if (limitMessage) {
+      modalUrlopInfo(limitMessage);
+      return;
+    }
+
+    editingDayIndices.forEach((dayIndex) => {
+      const day =
+        state.schedule[state.year].months[state.month].days[dayIndex - 1];
+      Object.assign(
+        day,
+        candidateSchedule[state.year].months[state.month].days[dayIndex - 1]
+      );
+    });
+
+    closeDayEditor();
+    resetSelection();
+    persistSchedule();
+    renderSchedule();
+  });
+
+  return { openDayEditor };
+}
+
+export default initializeDayEditor;

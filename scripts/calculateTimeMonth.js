@@ -11,6 +11,8 @@ function calculateTimeMonth(month) {
     workHolidayTime: 0,
     leaveOnRequestTime: 0,
     hospitalTime: 0,
+    bloodDonationTime: 0,
+    bloodDonationRestTime: 0,
   };
 
   days.forEach((day) => {
@@ -46,6 +48,12 @@ function calculateTimeMonth(month) {
           break;
         case "hospital":
           dayInfo[key].status ? (allTime.hospitalTime += 1) : "";
+          break;
+        case "bloodDonation":
+          dayInfo[key].status ? (allTime.bloodDonationTime += 1) : "";
+          break;
+        case "bloodDonationRest":
+          dayInfo[key].status ? (allTime.bloodDonationRestTime += 1) : "";
           break;
       }
     }

@@ -12,7 +12,9 @@ function sumSalaryDay(
   workHoliday,
   rate,
   vacationPay,
-  hospitalRate
+  hospitalRate,
+  bloodDonation = { status: false },
+  bloodDonationRest = { status: false }
 ) {
   let daySalary = 0;
   if (addHours100.status) daySalary += addHours100.time * 2 * rate;
@@ -24,6 +26,8 @@ function sumSalaryDay(
   if (leaveOnRequest.status) daySalary += (8 * rate * vacationPay) / 100;
   if (workDay.status) daySalary += workDay.time * rate;
   if (workHoliday.status) daySalary += (8 * rate * vacationPay) / 100;
+  if (bloodDonation.status) daySalary += 8 * rate;
+  if (bloodDonationRest.status) daySalary += 8 * rate;
 
   return daySalary;
 }

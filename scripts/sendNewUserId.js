@@ -1,4 +1,4 @@
-import changeDataSchedule from "./changeDataSchedule.js";
+import { saveSchedule } from "./scheduleStorage.js";
 
 function sendNewUserId(schedule) {
   const userId = schedule?.userId;
@@ -13,11 +13,9 @@ function sendNewUserId(schedule) {
 
   const newUserId = "id-" + Math.random().toString(36).substr(2, 9);
   schedule.userId = newUserId;
-  const request = indexedDB.open("AutodocSchedule", 1);
-  request.onsuccess = function (event) {
-    const db = event.target.result;
-    changeDataSchedule(db, schedule);
-  };
+  saveSchedule(schedule).catch((error) => {
+    console.error("Помилка збереження розкладу:", error);
+  });
 
   // =====================
 

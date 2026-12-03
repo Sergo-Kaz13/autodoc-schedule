@@ -1,5 +1,8 @@
-function calculateUrlop(schedule, updateDisplay = true) {
-  const activeYear = document.querySelector(".activeYear").textContent;
+function calculateUrlop(
+  schedule,
+  updateDisplay = true,
+  activeYear = document.querySelector(".activeYear").textContent
+) {
   const {
     birthday,
     higherPowerTime,

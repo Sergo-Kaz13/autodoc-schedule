@@ -1,6 +1,6 @@
 "use strict";
 
-import changeDataSchedule from "./changeDataSchedule.js";
+import { saveSchedule } from "./scheduleStorage.js";
 
 function editDataField(board = "", value = "", schedule) {
   const activeYear = document.querySelector(".activeYear").textContent;
@@ -29,12 +29,9 @@ function editDataField(board = "", value = "", schedule) {
       break;
   }
 
-  const request = indexedDB.open("AutodocSchedule", 1);
-
-  request.onsuccess = function (event) {
-    const db = event.target.result;
-    changeDataSchedule(db, schedule);
-  };
+  saveSchedule(schedule).catch((error) => {
+    console.error("Помилка збереження розкладу:", error);
+  });
 }
 
 export default editDataField;

@@ -8,6 +8,10 @@ function renderSalaryMonth(salary) {
   const workHolidayPrice = document.querySelector(".workHolidayPrice");
   const leaveOnRequestPrice = document.querySelector(".leaveOnRequestPrice");
   const hospitalPrice = document.querySelector(".hospitalPrice");
+  const bloodDonationPrice = document.querySelector(".bloodDonationPrice");
+  const bloodDonationRestPrice = document.querySelector(
+    ".bloodDonationRestPrice"
+  );
 
   workPrice.textContent = salary.sumWorkPrice;
   dayTime100Price.textContent = salary.sumDayTime100Price;
@@ -18,6 +22,8 @@ function renderSalaryMonth(salary) {
   workHolidayPrice.textContent = salary.sumWorkHolidayPrice;
   leaveOnRequestPrice.textContent = salary.sumLeaveOnRequestPrice;
   hospitalPrice.textContent = salary.sumHospitalPrice;
+  bloodDonationPrice.textContent = salary.sumBloodDonationPrice;
+  bloodDonationRestPrice.textContent = salary.sumBloodDonationRestPrice;
 }
 
 export default renderSalaryMonth;

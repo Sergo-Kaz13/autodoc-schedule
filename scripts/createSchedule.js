@@ -72,6 +72,14 @@ export function createSchedule(year, decemberData = null) {
             status: false,
             day: 0,
           },
+          bloodDonation: {
+            status: false,
+            day: 0,
+          },
+          bloodDonationRest: {
+            status: false,
+            day: 0,
+          },
           backshift: {
             status: false,
           },

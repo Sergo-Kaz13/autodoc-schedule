@@ -4,6 +4,8 @@ function calculateNightBonus(time, minSalary) {
     time.workHolidayTime * 8 +
     time.leaveOnRequestTime * 8 +
     time.hospitalTime * 8 +
+    time.bloodDonationTime * 8 +
+    time.bloodDonationRestTime * 8 +
     time.higherPowerTime +
     time.birthdayTime * 8;
 
