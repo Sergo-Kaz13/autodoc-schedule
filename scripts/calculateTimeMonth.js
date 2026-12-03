@@ -10,6 +10,7 @@ function calculateTimeMonth(month) {
     birthdayTime: 0,
     workHolidayTime: 0,
     leaveOnRequestTime: 0,
+    vacationTypeTime: {},
     hospitalTime: 0,
     hospital80Time: 0,
     hospital100Time: 0,
@@ -43,10 +44,28 @@ function calculateTimeMonth(month) {
           dayInfo[key].status ? (allTime.birthdayTime += 1) : "";
           break;
         case "workHoliday":
-          dayInfo[key].status ? (allTime.workHolidayTime += 1) : "";
+          if (dayInfo[key].status) {
+            allTime.workHolidayTime += 1;
+            allTime.vacationTypeTime.wypoczynkowy =
+              (allTime.vacationTypeTime.wypoczynkowy || 0) + 1;
+          }
           break;
         case "leaveOnRequest":
-          dayInfo[key].status ? (allTime.leaveOnRequestTime += 1) : "";
+          if (dayInfo[key].status) {
+            allTime.leaveOnRequestTime += 1;
+            allTime.vacationTypeTime.naZadanie =
+              (allTime.vacationTypeTime.naZadanie || 0) + 1;
+          }
+          break;
+        case "vacation":
+          if (
+            dayInfo[key].status &&
+            !["wypoczynkowy", "naZadanie"].includes(dayInfo[key].type)
+          ) {
+            const type = dayInfo[key].type;
+            allTime.vacationTypeTime[type] =
+              (allTime.vacationTypeTime[type] || 0) + 1;
+          }
           break;
         case "hospital":
           if (dayInfo[key].status) {

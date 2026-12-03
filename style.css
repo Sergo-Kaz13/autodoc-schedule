@@ -247,6 +247,7 @@ select {
 .scheduleItemHoliday,
 .scheduleItemWorkHoliday,
 .scheduleItemLeaveOnRequest,
+.scheduleItemVacation,
 .scheduleItemL4,
 .scheduleItemBirthday,
 .scheduleItemBloodDonation,
@@ -327,6 +328,18 @@ select {
   padding: 0 3px;
 }
 
+.scheduleItemVacation {
+  color: #333;
+  background: rgb(59, 130, 246);
+}
+
+.scheduleItemVacation::after {
+  content: "urlop";
+  text-align: center;
+  font-size: 9px;
+  font-weight: 600;
+}
+
 .backshift.scheduleItemL4 .blockData,
 .backshift.scheduleItemL4,
 .scheduleItemL4 {
@@ -365,7 +378,7 @@ select {
 }
 
 .scheduleItemBloodDonation::after {
-  content: "здача крові";
+  content: "Krwiodawstwo";
   display: block;
   max-width: 100%;
   text-align: center;
@@ -385,7 +398,7 @@ select {
 }
 
 .scheduleItemBloodDonationRest::after {
-  content: "після здачі крові";
+  content: "Wolne za krew";
   display: block;
   max-width: 100%;
   text-align: center;
@@ -1028,6 +1041,13 @@ select {
 .medicalDayOptions {
   display: grid;
   gap: 4px;
+}
+
+.vacationTypeOptions {
+  max-height: 300px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-right: 4px;
 }
 
 #form .hospitalSubcategories input[type="radio"] {

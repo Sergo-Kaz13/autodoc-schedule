@@ -30,6 +30,22 @@ function setTodayDate(today) {
     const percentage = Number(today.hospital.percentage) === 100 ? 100 : 80;
     document.querySelector(`#hospital${percentage}`).checked = true;
   }
+
+  const vacationType = today.vacation?.status
+    ? today.vacation.type
+    : today.leaveOnRequest?.status
+      ? "naZadanie"
+      : today.workHoliday?.status
+        ? "wypoczynkowy"
+        : null;
+  if (vacationType) {
+    document.querySelector("#vacationGroup").checked = true;
+    const vacationTypeInput = Array.from(form.elements).find(
+      (element) =>
+        element.name === "vacationType" && element.value === vacationType
+    );
+    if (vacationTypeInput) vacationTypeInput.checked = true;
+  }
 }
 
 export default setTodayDate;

@@ -1,5 +1,7 @@
 "use strict";
 
+import vacationTypes from "./vacationTypes.js";
+
 function createDayInfo(
   addHours100,
   addHours120,
@@ -17,9 +19,22 @@ function createDayInfo(
   monthInfoStr,
   salaryDay,
   bloodDonation = { status: false },
-  bloodDonationRest = { status: false }
+  bloodDonationRest = { status: false },
+  vacation = { status: false }
 ) {
   const hospitalPercentage = Number(hospital.percentage) === 100 ? 100 : 80;
+  const vacationType = vacation.status
+    ? vacation.type
+    : leaveOnRequest.status
+      ? "naZadanie"
+      : workHoliday.status
+        ? "wypoczynkowy"
+        : null;
+  const vacationLabel = vacationTypes[vacationType]?.label;
+  const showVacationSalary =
+    !vacation.status ||
+    vacationType === "wypoczynkowy" ||
+    vacationType === "naZadanie";
 
   return `
   <thead>
@@ -85,20 +100,10 @@ function createDayInfo(
         : ``
     }
     ${
-      workHoliday.status
+      vacationLabel
         ? `
         <tr>
-          <td>відпустка</td>
-          <td></td>
-        </tr>
-      `
-        : ``
-    }
-    ${
-      leaveOnRequest.status
-        ? `
-        <tr>
-          <td>відпустка на вимогу</td>
+          <td>${vacationLabel}</td>
           <td></td>
         </tr>
       `
@@ -118,7 +123,7 @@ function createDayInfo(
       hospital.status
         ? `
         <tr>
-          <td>лікарняний (${hospitalPercentage}%)</td>
+          <td>Zwolnienie lekarskie (${hospitalPercentage}%)</td>
           <td></td>
         </tr>
       `
@@ -128,7 +133,7 @@ function createDayInfo(
       bloodDonation.status
         ? `
         <tr>
-          <td>день здачі крові</td>
+          <td>Krwiodawstwo</td>
           <td></td>
         </tr>
       `
@@ -138,7 +143,7 @@ function createDayInfo(
       bloodDonationRest.status
         ? `
         <tr>
-          <td>вихідний після здачі крові</td>
+          <td>Wolne za krew</td>
           <td></td>
         </tr>
       `
@@ -174,10 +179,14 @@ function createDayInfo(
       `
         : ``
     }
-    <tr class="salaryDay">
+    ${
+      showVacationSalary
+        ? `<tr class="salaryDay">
       <td>дохід брутто</td>
       <td>${salaryDay} zl</td>
-    </tr>
+    </tr>`
+        : ""
+    }
   </tbody>
 `;
 }

@@ -6,6 +6,7 @@ import modalUrlopInfo from "./modalUrlopInfo.js";
 import setTodayDate from "./setTodayDate.js";
 import applyDayForm from "./applyDayForm.js";
 import getScheduleLimitMessage from "./getScheduleLimitMessage.js";
+import vacationTypes from "./vacationTypes.js";
 
 function initializeDayEditor({
   state,
@@ -25,6 +26,10 @@ function initializeDayEditor({
   );
   const hospital80Input = form.querySelector("#hospital80");
   const hospital100Input = form.querySelector("#hospital100");
+  const vacationSubcategories = form.querySelector("#vacationSubcategories");
+  const vacationTypeInputs = form.querySelectorAll(
+    'input[name="vacationType"]'
+  );
 
   function updateHospitalSubcategories() {
     const selectedStatus = form.querySelector(
@@ -57,8 +62,28 @@ function initializeDayEditor({
     }
   }
 
+  function updateVacationSubcategories() {
+    const isVacationSelected =
+      form.querySelector('input[name="statusDay"]:checked')?.value ===
+      "vacationGroup";
+    vacationSubcategories.hidden = !isVacationSelected;
+
+    if (isVacationSelected) {
+      if (![...vacationTypeInputs].some((input) => input.checked)) {
+        form.querySelector("#vacationWypoczynkowy").checked = true;
+      }
+    } else {
+      vacationTypeInputs.forEach((input) => {
+        input.checked = false;
+      });
+    }
+  }
+
   statusDayInputs.forEach((input) => {
-    input.addEventListener("change", updateHospitalSubcategories);
+    input.addEventListener("change", () => {
+      updateHospitalSubcategories();
+      updateVacationSubcategories();
+    });
   });
 
   function openDayEditor(dayIndices) {
@@ -80,6 +105,7 @@ function initializeDayEditor({
         holiday,
         hospital,
         leaveOnRequest,
+        vacation = { status: false },
         weekend,
         workDay,
         workHoliday,
@@ -124,7 +150,8 @@ function initializeDayEditor({
         monthInfoStr,
         salaryDay,
         bloodDonation,
-        bloodDonationRest
+        bloodDonationRest,
+        vacation
       );
     } else {
       const selectedDates = dayIndices
@@ -142,6 +169,7 @@ function initializeDayEditor({
     scrollModal.scrollTop = 0;
     setTodayDate(firstDay.dayInfo);
     updateHospitalSubcategories();
+    updateVacationSubcategories();
   }
 
   function closeDayEditor() {
@@ -176,11 +204,15 @@ function initializeDayEditor({
       );
     });
 
+    const selectedVacation =
+      values.statusDay === "vacationGroup"
+        ? vacationTypes[values.vacationType]
+        : null;
     const limitMessage = getScheduleLimitMessage(
       state.schedule,
       candidateSchedule,
       state.year,
-      values.statusDay
+      selectedVacation?.dayStatus || values.statusDay
     );
     if (limitMessage) {
       modalUrlopInfo(limitMessage);

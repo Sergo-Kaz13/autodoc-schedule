@@ -1,5 +1,7 @@
 "use strict";
 
+import vacationTypes from "./vacationTypes.js";
+
 function applyDayForm(day, values) {
   const {
     statusDay,
@@ -9,6 +11,7 @@ function applyDayForm(day, values) {
     addHours50: addHours50Form,
     addHours120: addHours120Form,
     hospitalPercentage,
+    vacationType,
     time100,
     time50,
     time120,
@@ -47,41 +50,62 @@ function applyDayForm(day, values) {
     workHoliday,
   } = day.dayInfo;
 
-  day.statusDay = statusDay;
-  workDay.status = statusDay === "workDay";
+  const vacation = day.dayInfo.vacation || {
+    status: false,
+    type: null,
+    paymentRate: null,
+    paymentBasis: null,
+  };
+  day.dayInfo.vacation = vacation;
+  const selectedVacation =
+    statusDay === "vacationGroup" ? vacationTypes[vacationType] : null;
+  if (statusDay === "vacationGroup" && !selectedVacation) {
+    throw new Error("Не вибрано тип відпустки.");
+  }
+  const appliedStatus = selectedVacation?.dayStatus || statusDay;
+
+  day.statusDay = appliedStatus;
+  workDay.status = appliedStatus === "workDay";
   workDay.time = workDay.status ? Number(workDayTime) : 0;
-  addHours100.status = statusDay === "addHours100";
+  addHours100.status = appliedStatus === "addHours100";
   addHours100.time = addHours100.status ? Number(time100) : 0;
-  workHoliday.status = statusDay === "workHoliday";
+  workHoliday.status = appliedStatus === "workHoliday";
   workHoliday.day = workHoliday.status ? 1 : 0;
-  leaveOnRequest.status = statusDay === "leaveOnRequest";
+  leaveOnRequest.status = appliedStatus === "leaveOnRequest";
   leaveOnRequest.day = leaveOnRequest.status ? 1 : 0;
-  birthday.status = statusDay === "birthday";
+  birthday.status = appliedStatus === "birthday";
   birthday.day = birthday.status ? 1 : 0;
-  bloodDonation.status = statusDay === "bloodDonation";
+  bloodDonation.status = appliedStatus === "bloodDonation";
   bloodDonation.day = bloodDonation.status ? 1 : 0;
-  bloodDonationRest.status = statusDay === "bloodDonationRest";
+  bloodDonationRest.status = appliedStatus === "bloodDonationRest";
   bloodDonationRest.day = bloodDonationRest.status ? 1 : 0;
-  hospital.status = statusDay === "hospital";
+  hospital.status = appliedStatus === "hospital";
   hospital.day = hospital.status ? 1 : 0;
   if (hospital.status) {
     hospital.percentage = Number(hospitalPercentage) === 100 ? 100 : 80;
   } else if (Number(hospital.percentage) !== 100) {
     hospital.percentage = 80;
   }
-  weekend.status = statusDay === "weekend";
-  holiday.status = statusDay === "holiday";
+  weekend.status = appliedStatus === "weekend";
+  holiday.status = appliedStatus === "holiday";
+  vacation.status = Boolean(selectedVacation);
+  if (selectedVacation) {
+    vacation.type = vacationType;
+    vacation.paymentRate = selectedVacation.paymentRate;
+    vacation.paymentBasis = selectedVacation.paymentBasis;
+  }
   backshift.status = Boolean(backshiftStatus);
 
   addHours50.status =
     Boolean(addHours50Form) &&
-    (statusDay === "workDay" || statusDay === "addHours100");
+    (appliedStatus === "workDay" || appliedStatus === "addHours100");
   addHours50.time = addHours50.status ? Number(time50) : 0;
   addHours120.status =
     Boolean(addHours120Form) &&
-    (statusDay === "workDay" || statusDay === "addHours100");
+    (appliedStatus === "workDay" || appliedStatus === "addHours100");
   addHours120.time = addHours120.status ? Number(time120) : 0;
-  higherPower.status = Boolean(higherPowerForm) && statusDay === "workDay";
+  higherPower.status =
+    Boolean(higherPowerForm) && appliedStatus === "workDay";
   higherPower.time = higherPower.status ? Number(higherPowerTime) : 0;
 
   if (higherPower.status) {

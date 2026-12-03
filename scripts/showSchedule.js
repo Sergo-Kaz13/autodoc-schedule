@@ -113,6 +113,15 @@ export function showSchedule(schedule, year, month, selectedDayIndices = new Set
         case "leaveOnRequest":
           div.classList.add("scheduleItem", "scheduleItemLeaveOnRequest");
           break;
+        case "maternityLeave":
+        case "parentalLeave":
+        case "paternityLeave":
+        case "childCareLeave":
+        case "careAllowance":
+        case "specialLeave":
+        case "unpaidLeave":
+          div.classList.add("scheduleItem", "scheduleItemVacation");
+          break;
         case "hospital":
           div.classList.add("scheduleItem", "scheduleItemL4");
           break;

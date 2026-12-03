@@ -64,6 +64,12 @@ export function createSchedule(year, decemberData = null) {
             status: false,
             day: 0,
           },
+          vacation: {
+            status: false,
+            type: null,
+            paymentRate: null,
+            paymentBasis: null,
+          },
           hospital: {
             status: false,
             day: 0,

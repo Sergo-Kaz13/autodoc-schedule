@@ -141,24 +141,130 @@
                     <label for="holiday">святковий вихідний</label>
                   </div>
 
-                  <div>
-                    <input
-                      type="radio"
-                      name="statusDay"
-                      id="workHoliday"
-                      value="workHoliday"
-                    />
-                    <label for="workHoliday">відпустка</label>
-                  </div>
+                  <div class="medicalLeaveGroup vacationGroup">
+                    <div class="medicalLeaveOption">
+                      <input
+                        type="radio"
+                        name="statusDay"
+                        id="vacationGroup"
+                        value="vacationGroup"
+                      />
+                      <label for="vacationGroup">Urlop</label>
+                    </div>
 
-                  <div>
-                    <input
-                      type="radio"
-                      name="statusDay"
-                      id="leaveOnRequest"
-                      value="leaveOnRequest"
-                    />
-                    <label for="leaveOnRequest">відпустка на вимогу</label>
+                    <div
+                      id="vacationSubcategories"
+                      class="hospitalSubcategories vacationSubcategories"
+                      hidden
+                    >
+                      <div class="medicalLeaveSection">
+                        <span class="medicalLeaveSectionTitle">
+                          Rodzaj urlopu
+                        </span>
+                        <div class="medicalDayOptions vacationTypeOptions">
+                          <div class="medicalLeaveOption">
+                            <input
+                              type="radio"
+                              name="vacationType"
+                              id="vacationWypoczynkowy"
+                              value="wypoczynkowy"
+                              checked
+                            />
+                            <label for="vacationWypoczynkowy">
+                              Urlop wypoczynkowy
+                            </label>
+                          </div>
+                          <div class="medicalLeaveOption">
+                            <input
+                              type="radio"
+                              name="vacationType"
+                              id="vacationNaZadanie"
+                              value="naZadanie"
+                            />
+                            <label for="vacationNaZadanie">
+                              Urlop na żądanie
+                            </label>
+                          </div>
+                          <div class="medicalLeaveOption">
+                            <input
+                              type="radio"
+                              name="vacationType"
+                              id="vacationMacierzynski"
+                              value="macierzynski"
+                            />
+                            <label for="vacationMacierzynski">
+                              Urlop macierzyński
+                            </label>
+                          </div>
+                          <div class="medicalLeaveOption">
+                            <input
+                              type="radio"
+                              name="vacationType"
+                              id="vacationRodzicielski"
+                              value="rodzicielski"
+                            />
+                            <label for="vacationRodzicielski">
+                              Urlop rodzicielski
+                            </label>
+                          </div>
+                          <div class="medicalLeaveOption">
+                            <input
+                              type="radio"
+                              name="vacationType"
+                              id="vacationOjcowski"
+                              value="ojcowski"
+                            />
+                            <label for="vacationOjcowski">
+                              Urlop ojcowski
+                            </label>
+                          </div>
+                          <div class="medicalLeaveOption">
+                            <input
+                              type="radio"
+                              name="vacationType"
+                              id="vacationOpiekaDziecko"
+                              value="opiekaDziecko"
+                            />
+                            <label for="vacationOpiekaDziecko">
+                              Opieka nad dzieckiem (art. 188)
+                            </label>
+                          </div>
+                          <div class="medicalLeaveOption">
+                            <input
+                              type="radio"
+                              name="vacationType"
+                              id="vacationZasilekOpiekunczy"
+                              value="zasilekOpiekunczy"
+                            />
+                            <label for="vacationZasilekOpiekunczy">
+                              Zasiłek opiekuńczy
+                            </label>
+                          </div>
+                          <div class="medicalLeaveOption">
+                            <input
+                              type="radio"
+                              name="vacationType"
+                              id="vacationOkolicznosciowy"
+                              value="okolicznosciowy"
+                            />
+                            <label for="vacationOkolicznosciowy">
+                              Urlop okolicznościowy
+                            </label>
+                          </div>
+                          <div class="medicalLeaveOption">
+                            <input
+                              type="radio"
+                              name="vacationType"
+                              id="vacationBezplatny"
+                              value="bezplatny"
+                            />
+                            <label for="vacationBezplatny">
+                              Urlop bezpłatny
+                            </label>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
                   </div>
 
                   <div class="medicalLeaveGroup">
@@ -169,7 +275,7 @@
                         id="hospital"
                         value="hospital"
                       />
-                      <label for="hospital">лікарняний</label>
+                      <label for="hospital">Zwolnienie lekarskie</label>
                     </div>
 
                     <div
@@ -215,7 +321,7 @@
                               id="bloodDonation"
                               value="bloodDonation"
                             />
-                            <label for="bloodDonation">здача крові</label>
+                            <label for="bloodDonation">Krwiodawstwo</label>
                           </div>
                           <div class="medicalLeaveOption">
                             <input
@@ -225,7 +331,7 @@
                               value="bloodDonationRest"
                             />
                             <label for="bloodDonationRest">
-                              вихідний після здачі крові
+                              Wolne za krew
                             </label>
                           </div>
                         </div>
