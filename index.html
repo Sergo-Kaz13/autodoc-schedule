@@ -161,36 +161,62 @@
                     <label for="leaveOnRequest">відпустка на вимогу</label>
                   </div>
 
-                  <div>
-                    <input
-                      type="radio"
-                      name="statusDay"
-                      id="hospital"
-                      value="hospital"
-                    />
-                    <label for="hospital">лікарняний</label>
-                  </div>
+                  <div class="medicalLeaveGroup">
+                    <div class="medicalLeaveOption">
+                      <input
+                        type="radio"
+                        name="statusDay"
+                        id="hospital"
+                        value="hospital"
+                      />
+                      <label for="hospital">лікарняний</label>
+                    </div>
 
-                  <div>
-                    <input
-                      type="radio"
-                      name="statusDay"
-                      id="bloodDonation"
-                      value="bloodDonation"
-                    />
-                    <label for="bloodDonation">день здачі крові</label>
-                  </div>
-
-                  <div>
-                    <input
-                      type="radio"
-                      name="statusDay"
-                      id="bloodDonationRest"
-                      value="bloodDonationRest"
-                    />
-                    <label for="bloodDonationRest">
-                      вихідний після здачі крові
-                    </label>
+                    <div
+                      id="hospitalSubcategories"
+                      class="hospitalSubcategories"
+                      hidden
+                    >
+                      <div class="medicalLeaveOption">
+                        <input
+                          type="radio"
+                          name="hospitalPercentage"
+                          id="hospital80"
+                          value="80"
+                          checked
+                        />
+                        <label for="hospital80">80%</label>
+                      </div>
+                      <div class="medicalLeaveOption">
+                        <input
+                          type="radio"
+                          name="hospitalPercentage"
+                          id="hospital100"
+                          value="100"
+                        />
+                        <label for="hospital100">100%</label>
+                      </div>
+                      <div class="medicalLeaveOption">
+                        <input
+                          type="radio"
+                          name="statusDay"
+                          id="bloodDonation"
+                          value="bloodDonation"
+                        />
+                        <label for="bloodDonation">здача крові</label>
+                      </div>
+                      <div class="medicalLeaveOption">
+                        <input
+                          type="radio"
+                          name="statusDay"
+                          id="bloodDonationRest"
+                          value="bloodDonationRest"
+                        />
+                        <label for="bloodDonationRest">
+                          вихідний після здачі крові
+                        </label>
+                      </div>
+                    </div>
                   </div>
 
                   <div>

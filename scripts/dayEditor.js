@@ -18,6 +18,37 @@ function initializeDayEditor({
   resetSelection,
 }) {
   let editingDayIndices = [];
+  const hospitalSubcategories = form.querySelector("#hospitalSubcategories");
+  const statusDayInputs = form.querySelectorAll('input[name="statusDay"]');
+  const hospitalPercentageInputs = form.querySelectorAll(
+    'input[name="hospitalPercentage"]'
+  );
+
+  function updateHospitalSubcategories() {
+    const selectedStatus = form.querySelector(
+      'input[name="statusDay"]:checked'
+    )?.value;
+    const hasMedicalSubcategories = [
+      "hospital",
+      "bloodDonation",
+      "bloodDonationRest",
+    ].includes(selectedStatus);
+    hospitalSubcategories.hidden = !hasMedicalSubcategories;
+
+    if (selectedStatus === "hospital") {
+      if (![...hospitalPercentageInputs].some((input) => input.checked)) {
+        form.querySelector("#hospital80").checked = true;
+      }
+    } else {
+      hospitalPercentageInputs.forEach((input) => {
+        input.checked = false;
+      });
+    }
+  }
+
+  statusDayInputs.forEach((input) => {
+    input.addEventListener("change", updateHospitalSubcategories);
+  });
 
   function openDayEditor(dayIndices) {
     editingDayIndices = dayIndices;
@@ -99,6 +130,7 @@ function initializeDayEditor({
     document.body.style.position = "fixed";
     scrollModal.scrollTop = 0;
     setTodayDate(firstDay.dayInfo);
+    updateHospitalSubcategories();
   }
 
   function closeDayEditor() {

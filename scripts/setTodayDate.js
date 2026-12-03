@@ -25,6 +25,11 @@ function setTodayDate(today) {
       }
     }
   });
+
+  if (today.hospital?.status) {
+    const percentage = Number(today.hospital.percentage) === 100 ? 100 : 80;
+    document.querySelector(`#hospital${percentage}`).checked = true;
+  }
 }
 
 export default setTodayDate;

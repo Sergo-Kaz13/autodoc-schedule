@@ -11,6 +11,8 @@ function calculateTimeMonth(month) {
     workHolidayTime: 0,
     leaveOnRequestTime: 0,
     hospitalTime: 0,
+    hospital80Time: 0,
+    hospital100Time: 0,
     bloodDonationTime: 0,
     bloodDonationRestTime: 0,
   };
@@ -47,7 +49,14 @@ function calculateTimeMonth(month) {
           dayInfo[key].status ? (allTime.leaveOnRequestTime += 1) : "";
           break;
         case "hospital":
-          dayInfo[key].status ? (allTime.hospitalTime += 1) : "";
+          if (dayInfo[key].status) {
+            allTime.hospitalTime += 1;
+            if (Number(dayInfo[key].percentage) === 100) {
+              allTime.hospital100Time += 1;
+            } else {
+              allTime.hospital80Time += 1;
+            }
+          }
           break;
         case "bloodDonation":
           dayInfo[key].status ? (allTime.bloodDonationTime += 1) : "";

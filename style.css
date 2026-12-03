@@ -356,7 +356,7 @@ select {
 }
 
 .scheduleItemBloodDonation {
-  background: #8b5cf6;
+  background: #b83250;
   color: #fff;
 }
 
@@ -366,21 +366,33 @@ select {
 
 .scheduleItemBloodDonation::after {
   content: "здача крові";
+  display: block;
+  max-width: 100%;
   text-align: center;
   font-size: 8px;
+  line-height: 1.1;
   font-weight: 700;
+  overflow-wrap: anywhere;
 }
 
 .scheduleItemBloodDonationRest {
-  background: #14b8a6;
-  color: #083344;
+  background: #f8dce2;
+  color: #5c1f2b;
+}
+
+.scheduleItemBloodDonationRest .blockData {
+  color: #5c1f2b;
 }
 
 .scheduleItemBloodDonationRest::after {
   content: "після здачі крові";
+  display: block;
+  max-width: 100%;
   text-align: center;
-  font-size: 7px;
+  font-size: 8px;
+  line-height: 1.1;
   font-weight: 700;
+  overflow-wrap: anywhere;
 }
 
 .backshift {
@@ -930,6 +942,37 @@ select {
   align-items: center;
   margin-bottom: 12px;
   font-size: 16px;
+}
+
+#form .listItemsBlockOne > .medicalLeaveGroup {
+  display: block;
+}
+
+.medicalLeaveOption {
+  display: flex;
+  align-items: center;
+  margin-bottom: 12px;
+  font-size: 16px;
+}
+
+.hospitalSubcategories {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 12px;
+  margin-left: 32px;
+  padding-left: 12px;
+  border-left: 2px solid #d1d5db;
+}
+
+.hospitalSubcategories[hidden] {
+  display: none;
+}
+
+#form .hospitalSubcategories input[type="radio"] {
+  flex: 0 0 18px;
+  width: 18px;
+  height: 18px;
+  margin-right: 8px;
 }
 
 .activeYear {

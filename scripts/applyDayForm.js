@@ -8,6 +8,7 @@ function applyDayForm(day, values) {
     addHours100: addHours100Form,
     addHours50: addHours50Form,
     addHours120: addHours120Form,
+    hospitalPercentage,
     time100,
     time50,
     time120,
@@ -22,6 +23,11 @@ function applyDayForm(day, values) {
   day.dayInfo.bloodDonationRest = day.dayInfo.bloodDonationRest || {
     status: false,
     day: 0,
+  };
+  day.dayInfo.hospital = day.dayInfo.hospital || {
+    status: false,
+    day: 0,
+    percentage: 80,
   };
 
   const {
@@ -58,6 +64,11 @@ function applyDayForm(day, values) {
   bloodDonationRest.day = bloodDonationRest.status ? 1 : 0;
   hospital.status = statusDay === "hospital";
   hospital.day = hospital.status ? 1 : 0;
+  if (hospital.status) {
+    hospital.percentage = Number(hospitalPercentage) === 100 ? 100 : 80;
+  } else if (Number(hospital.percentage) !== 100) {
+    hospital.percentage = 80;
+  }
   weekend.status = statusDay === "weekend";
   holiday.status = statusDay === "holiday";
   backshift.status = Boolean(backshiftStatus);

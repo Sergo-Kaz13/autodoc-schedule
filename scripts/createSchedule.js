@@ -67,6 +67,7 @@ export function createSchedule(year, decemberData = null) {
           hospital: {
             status: false,
             day: 0,
+            percentage: 80,
           },
           birthday: {
             status: false,

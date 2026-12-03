@@ -19,6 +19,8 @@ function createDayInfo(
   bloodDonation = { status: false },
   bloodDonationRest = { status: false }
 ) {
+  const hospitalPercentage = Number(hospital.percentage) === 100 ? 100 : 80;
+
   return `
   <thead>
     <th colspan="2">Інформація за ${dayInfo + "." + monthInfoStr}</th>
@@ -116,7 +118,7 @@ function createDayInfo(
       hospital.status
         ? `
         <tr>
-          <td>лікарняний</td>
+          <td>лікарняний (${hospitalPercentage}%)</td>
           <td></td>
         </tr>
       `

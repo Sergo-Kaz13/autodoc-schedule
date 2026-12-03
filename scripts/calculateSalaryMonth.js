@@ -55,11 +55,11 @@ function calculateSalaryMonth(
   );
 
   if (hospitalRate) {
-    salary.sumHospitalPrice = sumSalaryHoursType(
-      time.hospitalTime,
-      1,
-      1,
-      hospitalRate
+    salary.sumHospitalPrice = Number(
+      (
+        hospitalRate *
+        (time.hospital80Time + time.hospital100Time * (100 / 80))
+      ).toFixed(2)
     );
   }
 

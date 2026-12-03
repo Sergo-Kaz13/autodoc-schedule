@@ -22,7 +22,11 @@ function sumSalaryDay(
   if (addHours50.status) daySalary += addHours50.time * 1.5 * rate;
   if (birthday.status) daySalary += (8 * rate * vacationPay) / 100;
   if (higherPower.status) daySalary += higherPower.time * 0.5 * rate;
-  if (hospital.status) daySalary += (8 * rate * hospitalRate) / 100;
+  if (hospital.status) {
+    const hospitalMultiplier =
+      Number(hospital.percentage) === 100 ? 100 / 80 : 1;
+    daySalary += ((8 * rate * hospitalRate) / 100) * hospitalMultiplier;
+  }
   if (leaveOnRequest.status) daySalary += (8 * rate * vacationPay) / 100;
   if (workDay.status) daySalary += workDay.time * rate;
   if (workHoliday.status) daySalary += (8 * rate * vacationPay) / 100;
