@@ -121,24 +121,52 @@
                     </select>
                   </div>
 
-                  <div>
-                    <input
-                      type="radio"
-                      name="statusDay"
-                      id="weekend"
-                      value="weekend"
-                    />
-                    <label for="weekend">вихідний</label>
-                  </div>
+                  <div class="medicalLeaveGroup dayOffGroup">
+                    <div class="medicalLeaveOption">
+                      <input
+                        type="radio"
+                        name="statusDay"
+                        id="dayOffGroup"
+                        value="dayOffGroup"
+                      />
+                      <label for="dayOffGroup">Dzień wolny</label>
+                    </div>
 
-                  <div>
-                    <input
-                      type="radio"
-                      name="statusDay"
-                      id="holiday"
-                      value="holiday"
-                    />
-                    <label for="holiday">святковий вихідний</label>
+                    <div
+                      id="dayOffSubcategories"
+                      class="hospitalSubcategories dayOffSubcategories"
+                      hidden
+                    >
+                      <div class="medicalLeaveSection">
+                        <span class="medicalLeaveSectionTitle">
+                          Rodzaj dnia wolnego
+                        </span>
+                        <div class="medicalDayOptions">
+                          <div class="medicalLeaveOption">
+                            <input
+                              type="radio"
+                              name="dayOffType"
+                              id="dayOffScheduled"
+                              value="scheduled"
+                            />
+                            <label for="dayOffScheduled">
+                              Dzień wolny zgodnie z grafikiem
+                            </label>
+                          </div>
+                          <div class="medicalLeaveOption">
+                            <input
+                              type="radio"
+                              name="dayOffType"
+                              id="dayOffHoliday"
+                              value="holiday"
+                            />
+                            <label for="dayOffHoliday">
+                              Dzień wolny z okazji święta
+                            </label>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
                   </div>
 
                   <div class="medicalLeaveGroup vacationGroup">

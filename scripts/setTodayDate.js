@@ -48,6 +48,20 @@ function setTodayDate(today) {
     );
     if (vacationTypeInput) vacationTypeInput.checked = true;
   }
+
+  const dayOffType = today.weekend?.status
+    ? "scheduled"
+    : today.holiday?.status
+      ? "holiday"
+      : null;
+  if (dayOffType) {
+    document.querySelector("#dayOffGroup").checked = true;
+    const dayOffTypeInput = Array.from(form.elements).find(
+      (element) =>
+        element.name === "dayOffType" && element.value === dayOffType
+    );
+    if (dayOffTypeInput) dayOffTypeInput.checked = true;
+  }
 }
 
 export default setTodayDate;

@@ -1,6 +1,7 @@
 "use strict";
 
 import vacationTypes from "./vacationTypes.js";
+import dayOffTypes from "./dayOffTypes.js";
 
 function createDayInfo(
   addHours100,
@@ -33,6 +34,12 @@ function createDayInfo(
           ? "urodzinowy"
           : null;
   const vacationLabel = vacationTypes[vacationType]?.label;
+  const dayOffType = weekend.status
+    ? "scheduled"
+    : holiday.status
+      ? "holiday"
+      : null;
+  const dayOffLabel = dayOffTypes[dayOffType]?.label;
   const showVacationSalary =
     !vacation.status ||
     vacationType === "wypoczynkowy" ||
@@ -75,7 +82,7 @@ function createDayInfo(
       weekend.status
         ? `
         <tr>
-          <td>вихідний</td>
+          <td>${dayOffLabel}</td>
           <td></td>
         </tr>
       `
@@ -95,7 +102,7 @@ function createDayInfo(
       holiday.status
         ? `
       <tr>
-        <td>святковий вихідний</td>
+        <td>${dayOffLabel}</td>
         <td></td>
       </tr>
     `

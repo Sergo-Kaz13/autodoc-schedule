@@ -7,6 +7,7 @@ import setTodayDate from "./setTodayDate.js";
 import applyDayForm from "./applyDayForm.js";
 import getScheduleLimitMessage from "./getScheduleLimitMessage.js";
 import vacationTypes from "./vacationTypes.js";
+import dayOffTypes from "./dayOffTypes.js";
 
 function initializeDayEditor({
   state,
@@ -30,6 +31,8 @@ function initializeDayEditor({
   const vacationTypeInputs = form.querySelectorAll(
     'input[name="vacationType"]'
   );
+  const dayOffSubcategories = form.querySelector("#dayOffSubcategories");
+  const dayOffTypeInputs = form.querySelectorAll('input[name="dayOffType"]');
 
   function updateHospitalSubcategories() {
     const selectedStatus = form.querySelector(
@@ -79,10 +82,28 @@ function initializeDayEditor({
     }
   }
 
+  function updateDayOffSubcategories() {
+    const isDayOffSelected =
+      form.querySelector('input[name="statusDay"]:checked')?.value ===
+      "dayOffGroup";
+    dayOffSubcategories.hidden = !isDayOffSelected;
+
+    if (isDayOffSelected) {
+      if (![...dayOffTypeInputs].some((input) => input.checked)) {
+        form.querySelector("#dayOffScheduled").checked = true;
+      }
+    } else {
+      dayOffTypeInputs.forEach((input) => {
+        input.checked = false;
+      });
+    }
+  }
+
   statusDayInputs.forEach((input) => {
     input.addEventListener("change", () => {
       updateHospitalSubcategories();
       updateVacationSubcategories();
+      updateDayOffSubcategories();
     });
   });
 
@@ -170,6 +191,7 @@ function initializeDayEditor({
     setTodayDate(firstDay.dayInfo);
     updateHospitalSubcategories();
     updateVacationSubcategories();
+    updateDayOffSubcategories();
   }
 
   function closeDayEditor() {
@@ -208,11 +230,17 @@ function initializeDayEditor({
       values.statusDay === "vacationGroup"
         ? vacationTypes[values.vacationType]
         : null;
+    const selectedDayOff =
+      values.statusDay === "dayOffGroup"
+        ? dayOffTypes[values.dayOffType]
+        : null;
     const limitMessage = getScheduleLimitMessage(
       state.schedule,
       candidateSchedule,
       state.year,
-      selectedVacation?.dayStatus || values.statusDay
+      selectedVacation?.dayStatus ||
+        selectedDayOff?.dayStatus ||
+        values.statusDay
     );
     if (limitMessage) {
       modalUrlopInfo(limitMessage);

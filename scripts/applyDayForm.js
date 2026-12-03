@@ -1,6 +1,7 @@
 "use strict";
 
 import vacationTypes from "./vacationTypes.js";
+import dayOffTypes from "./dayOffTypes.js";
 
 function applyDayForm(day, values) {
   const {
@@ -12,6 +13,7 @@ function applyDayForm(day, values) {
     addHours120: addHours120Form,
     hospitalPercentage,
     vacationType,
+    dayOffType,
     time100,
     time50,
     time120,
@@ -62,7 +64,13 @@ function applyDayForm(day, values) {
   if (statusDay === "vacationGroup" && !selectedVacation) {
     throw new Error("Не вибрано тип відпустки.");
   }
-  const appliedStatus = selectedVacation?.dayStatus || statusDay;
+  const selectedDayOff =
+    statusDay === "dayOffGroup" ? dayOffTypes[dayOffType] : null;
+  if (statusDay === "dayOffGroup" && !selectedDayOff) {
+    throw new Error("Не вибрано тип вихідного.");
+  }
+  const appliedStatus =
+    selectedVacation?.dayStatus || selectedDayOff?.dayStatus || statusDay;
 
   day.statusDay = appliedStatus;
   workDay.status = appliedStatus === "workDay";
