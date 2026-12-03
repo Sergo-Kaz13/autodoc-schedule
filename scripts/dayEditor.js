@@ -23,6 +23,8 @@ function initializeDayEditor({
   const hospitalPercentageInputs = form.querySelectorAll(
     'input[name="hospitalPercentage"]'
   );
+  const hospital80Input = form.querySelector("#hospital80");
+  const hospital100Input = form.querySelector("#hospital100");
 
   function updateHospitalSubcategories() {
     const selectedStatus = form.querySelector(
@@ -36,12 +38,21 @@ function initializeDayEditor({
     hospitalSubcategories.hidden = !hasMedicalSubcategories;
 
     if (selectedStatus === "hospital") {
+      hospital80Input.disabled = false;
       if (![...hospitalPercentageInputs].some((input) => input.checked)) {
-        form.querySelector("#hospital80").checked = true;
+        hospital80Input.checked = true;
       }
+    } else if (
+      selectedStatus === "bloodDonation" ||
+      selectedStatus === "bloodDonationRest"
+    ) {
+      hospital80Input.checked = false;
+      hospital80Input.disabled = true;
+      hospital100Input.checked = true;
     } else {
       hospitalPercentageInputs.forEach((input) => {
         input.checked = false;
+        input.disabled = false;
       });
     }
   }
