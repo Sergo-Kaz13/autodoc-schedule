@@ -69,56 +69,249 @@
 
           <div class="formBlock">
             <div class="formTitle">
-              <span class="formTitleText">внести зміни</span>
+              <span class="formTitleText">Edytuj typ dnia</span>
               <span class="formTitleIcon">👇</span>
             </div>
 
             <div class="formBlockHidden">
               <form id="form">
                 <div class="listItemsBlockOne">
-                  <div>
-                    <input
-                      type="radio"
-                      name="statusDay"
-                      id="workDay"
-                      value="workDay"
-                      checked
-                    />
-                    <label for="workDay">робочий день</label>
-                    <select name="workDayTime" id="workDayTime">
-                      <option value="1">1</option>
-                      <option value="2">2</option>
-                      <option value="3">3</option>
-                      <option value="4">4</option>
-                      <option value="5">5</option>
-                      <option value="6">6</option>
-                      <option value="7">7</option>
-                      <option value="8" selected>8</option>
-                    </select>
-                  </div>
+                  <div class="medicalLeaveGroup workDayGroup">
+                    <div class="medicalLeaveOption">
+                      <input
+                        type="radio"
+                        name="statusDay"
+                        id="workDay"
+                        value="workDay"
+                        checked
+                      />
+                      <label for="workDay">Dzień roboczy</label>
+                    </div>
 
-                  <div>
-                    <input
-                      type="radio"
-                      name="statusDay"
-                      id="addHours100"
-                      value="addHours100"
-                    />
-                    <label for="addHours100">понаднормові 100%</label>
-                    <select name="time100" id="time100">
-                      <option value="1">1</option>
-                      <option value="2">2</option>
-                      <option value="3">3</option>
-                      <option value="4">4</option>
-                      <option value="5">5</option>
-                      <option value="6">6</option>
-                      <option value="7">7</option>
-                      <option value="8" selected>8</option>
-                      <option value="9">9</option>
-                      <option value="10">10</option>
-                      <option value="11">11</option>
-                      <option value="12">12</option>
-                    </select>
+                    <div
+                      id="workDayOptions"
+                      class="workDayOptions is-collapsed"
+                      aria-hidden="true"
+                    >
+                      <fieldset id="workDayControls" disabled>
+                        <label class="workDayHoursField" for="workDayTime">
+                          Godziny pracy
+                          <select name="workDayTime" id="workDayTime">
+                            <option value="0">0</option>
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                            <option value="5">5</option>
+                            <option value="6">6</option>
+                            <option value="7">7</option>
+                            <option value="8" selected>8</option>
+                          </select>
+                        </label>
+
+                        <div class="workDayOptionRow">
+                          <label class="workDayCheckboxLabel" for="addHours100">
+                            <input
+                              type="checkbox"
+                              name="addHours100"
+                              id="addHours100"
+                              value="addHours100"
+                            />
+                            <span>Nadgodziny 100%</span>
+                          </label>
+                          <label class="hoursSelectLabel" for="time100">
+                            Godz.
+                            <select name="time100" id="time100" disabled>
+                              <option value="1">1</option>
+                              <option value="2">2</option>
+                              <option value="3">3</option>
+                              <option value="4">4</option>
+                              <option value="5">5</option>
+                              <option value="6">6</option>
+                              <option value="7">7</option>
+                              <option value="8" selected>8</option>
+                              <option value="9">9</option>
+                              <option value="10">10</option>
+                              <option value="11">11</option>
+                              <option value="12">12</option>
+                              <option value="13">13</option>
+                              <option value="14">14</option>
+                              <option value="15">15</option>
+                              <option value="16">16</option>
+                              <option value="17">17</option>
+                              <option value="18">18</option>
+                              <option value="19">19</option>
+                              <option value="20">20</option>
+                              <option value="21">21</option>
+                              <option value="22">22</option>
+                              <option value="23">23</option>
+                              <option value="24">24</option>
+                            </select>
+                          </label>
+                        </div>
+
+                        <section class="workDaySection">
+                          <span class="workDaySectionTitle">Zmiana</span>
+                          <div
+                            class="shiftSegments"
+                            role="radiogroup"
+                            aria-label="Zmiana"
+                          >
+                            <label class="shiftSegment">
+                              <input
+                                type="radio"
+                                name="workShift"
+                                value="first"
+                                checked
+                                required
+                              />
+                              <span>I</span>
+                            </label>
+                            <label class="shiftSegment">
+                              <input
+                                type="radio"
+                                name="workShift"
+                                value="second"
+                              />
+                              <span>II</span>
+                            </label>
+                            <label class="shiftSegment">
+                              <input
+                                type="radio"
+                                name="workShift"
+                                value="night"
+                              />
+                              <span>Nocna</span>
+                            </label>
+                          </div>
+                        </section>
+
+                        <section class="workDaySection additionalHoursSection">
+                          <span class="workDaySectionTitle">Dodatkowe</span>
+                          <div class="workDayOptionRow">
+                            <label class="workDayCheckboxLabel" for="higherPower">
+                              <input
+                                type="checkbox"
+                                name="higherPower"
+                                id="higherPower"
+                                value="higherPower"
+                              />
+                              <span>Siła wyższa</span>
+                            </label>
+                            <label class="hoursSelectLabel" for="higherPowerTime">
+                              Godz.
+                              <select
+                                name="higherPowerTime"
+                                id="higherPowerTime"
+                                disabled
+                              >
+                                <option value="1">1</option>
+                                <option value="2">2</option>
+                                <option value="3">3</option>
+                                <option value="4">4</option>
+                                <option value="5">5</option>
+                                <option value="6">6</option>
+                                <option value="7">7</option>
+                                <option value="8" selected>8</option>
+                              </select>
+                            </label>
+                          </div>
+                          <div class="workDayOptionRow">
+                            <label class="workDayCheckboxLabel" for="addHours50">
+                              <input
+                                type="checkbox"
+                                name="addHours50"
+                                id="addHours50"
+                                value="addHours50"
+                              />
+                              <span>Nadgodziny 50%</span>
+                            </label>
+                            <label class="hoursSelectLabel" for="time50">
+                              Godz.
+                              <select name="time50" id="time50" disabled>
+                                <option value="1">1</option>
+                                <option value="2" selected>2</option>
+                                <option value="3">3</option>
+                                <option value="4">4</option>
+                                <option value="5">5</option>
+                                <option value="6">6</option>
+                                <option value="7">7</option>
+                                <option value="8">8</option>
+                                <option value="9">9</option>
+                                <option value="10">10</option>
+                                <option value="11">11</option>
+                                <option value="12">12</option>
+                                <option value="13">13</option>
+                                <option value="14">14</option>
+                                <option value="15">15</option>
+                                <option value="16">16</option>
+                                <option value="17">17</option>
+                                <option value="18">18</option>
+                                <option value="19">19</option>
+                                <option value="20">20</option>
+                                <option value="21">21</option>
+                                <option value="22">22</option>
+                                <option value="23">23</option>
+                                <option value="24">24</option>
+                              </select>
+                            </label>
+                          </div>
+                          <div class="workDayOptionRow">
+                            <label class="workDayCheckboxLabel" for="addHours120">
+                              <input
+                                type="checkbox"
+                                name="addHours120"
+                                id="addHours120"
+                                value="addHours120"
+                              />
+                              <span>Nadgodziny 120%</span>
+                            </label>
+                            <label class="hoursSelectLabel" for="time120">
+                              Godz.
+                              <select name="time120" id="time120" disabled>
+                                <option value="1">1</option>
+                                <option value="2" selected>2</option>
+                                <option value="3">3</option>
+                                <option value="4">4</option>
+                                <option value="5">5</option>
+                                <option value="6">6</option>
+                                <option value="7">7</option>
+                                <option value="8">8</option>
+                                <option value="9">9</option>
+                                <option value="10">10</option>
+                                <option value="11">11</option>
+                                <option value="12">12</option>
+                                <option value="13">13</option>
+                                <option value="14">14</option>
+                                <option value="15">15</option>
+                                <option value="16">16</option>
+                                <option value="17">17</option>
+                                <option value="18">18</option>
+                                <option value="19">19</option>
+                                <option value="20">20</option>
+                                <option value="21">21</option>
+                                <option value="22">22</option>
+                                <option value="23">23</option>
+                                <option value="24">24</option>
+                              </select>
+                            </label>
+                          </div>
+                          <p
+                            id="additionalHoursSummary"
+                            class="additionalHoursSummary"
+                            aria-live="polite"
+                          >
+                            Łącznie dodatkowe godziny: 0 / 24 godz.
+                          </p>
+                          <p
+                            id="additionalHoursMessage"
+                            class="hoursValidationMessage"
+                            aria-live="polite"
+                            hidden
+                          ></p>
+                        </section>
+                      </fieldset>
+                    </div>
                   </div>
 
                   <div class="medicalLeaveGroup dayOffGroup">
@@ -380,77 +573,8 @@
 
                 </div>
 
-                <div class="listItemsBlockTwo">
-                  <div>
-                    <input
-                      type="checkbox"
-                      name="backshift"
-                      id="backshift"
-                      value="backshift"
-                    />
-                    <label for="backshift">друга зміна</label>
-                  </div>
-                  <div>
-                    <input
-                      type="checkbox"
-                      name="higherPower"
-                      id="higherPower"
-                      value="higherPower"
-                    />
-                    <label for="higherPower">вища сила</label>
-                    <select name="higherPowerTime" id="higherPowerTime">
-                      <option value="1">1</option>
-                      <option value="2">2</option>
-                      <option value="3">3</option>
-                      <option value="4">4</option>
-                      <option value="5">5</option>
-                      <option value="6">6</option>
-                      <option value="7">7</option>
-                      <option value="8" selected>8</option>
-                    </select>
-                  </div>
-                  <div>
-                    <input
-                      type="checkbox"
-                      name="addHours50"
-                      id="addHours50"
-                      value="addHours50"
-                    />
-                    <label for="addHours50">понаднормові 50%</label>
-                    <select name="time50" id="time50">
-                      <option value="1">1</option>
-                      <option value="2" selected>2</option>
-                      <option value="3">3</option>
-                      <option value="4">4</option>
-                      <option value="5">5</option>
-                      <option value="6">6</option>
-                      <option value="7">7</option>
-                      <option value="8">8</option>
-                    </select>
-                  </div>
-
-                  <div>
-                    <input
-                      type="checkbox"
-                      name="addHours120"
-                      id="addHours120"
-                      value="addHours120"
-                    />
-                    <label for="addHours120">понаднормові 120%</label>
-                    <select name="time120" id="time120">
-                      <option value="1">1</option>
-                      <option value="2" selected>2</option>
-                      <option value="3">3</option>
-                      <option value="4">4</option>
-                      <option value="5">5</option>
-                      <option value="6">6</option>
-                      <option value="7">7</option>
-                      <option value="8">8</option>
-                    </select>
-                  </div>
-                </div>
                 <div class="formBlockBtn">
-                  <button type="submit" class="btnSubmit">ok</button>
+                  <button type="submit" class="btnSubmit">Zapisz</button>
                 </div>
               </form>
             </div>

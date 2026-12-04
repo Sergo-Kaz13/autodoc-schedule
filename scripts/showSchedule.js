@@ -88,9 +88,12 @@ export function showSchedule(schedule, year, month, selectedDayIndices = new Set
       }
 
       if (dayInfo.backshift.status) div.classList.add("backshift");
+      if (dayInfo.workShift === "night") div.classList.add("nightShift");
       if (dayInfo.addHours50.status) block50.classList.add("blockOverTimeShow");
       if (dayInfo.addHours120.status)
         block120.classList.add("blockOverTimeShow");
+      if (dayInfo.addHours100.status)
+        block100.classList.add("blockOverTimeShow");
       if (dayInfo.higherPower.status) div.classList.add("higherPower");
 
       switch (statusDay) {

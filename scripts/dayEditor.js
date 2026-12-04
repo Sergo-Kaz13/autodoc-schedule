@@ -8,6 +8,8 @@ import applyDayForm from "./applyDayForm.js";
 import getScheduleLimitMessage from "./getScheduleLimitMessage.js";
 import vacationTypes from "./vacationTypes.js";
 import dayOffTypes from "./dayOffTypes.js";
+import calculateTimeMonth from "./calculateTimeMonth.js";
+import calculateNightBonus from "./calculateNightBonus.js";
 
 function initializeDayEditor({
   state,
@@ -33,6 +35,102 @@ function initializeDayEditor({
   );
   const dayOffSubcategories = form.querySelector("#dayOffSubcategories");
   const dayOffTypeInputs = form.querySelectorAll('input[name="dayOffType"]');
+  const workDayOptions = form.querySelector("#workDayOptions");
+  const workDayControls = form.querySelector("#workDayControls");
+  const workDayTimeInput = form.querySelector("#workDayTime");
+  const workShiftInputs = form.querySelectorAll('input[name="workShift"]');
+  const additionalHoursMessage = form.querySelector(
+    "#additionalHoursMessage"
+  );
+  const additionalHoursSummary = form.querySelector(
+    "#additionalHoursSummary"
+  );
+  const additionalHourOptions = [
+    {
+      checkbox: form.querySelector("#addHours100"),
+      select: form.querySelector("#time100"),
+    },
+    {
+      checkbox: form.querySelector("#higherPower"),
+      select: form.querySelector("#higherPowerTime"),
+    },
+    {
+      checkbox: form.querySelector("#addHours50"),
+      select: form.querySelector("#time50"),
+    },
+    {
+      checkbox: form.querySelector("#addHours120"),
+      select: form.querySelector("#time120"),
+    },
+  ].map((option) => ({ ...option, initialValue: option.select.value }));
+
+  function resetWorkDayOptions() {
+    workShiftInputs.forEach((input) => {
+      input.checked = false;
+    });
+    workDayTimeInput.value = "8";
+    additionalHourOptions.forEach(({ checkbox, select, initialValue }) => {
+      checkbox.checked = false;
+      select.value = initialValue;
+      select.disabled = true;
+    });
+    additionalHoursMessage.hidden = true;
+    additionalHoursMessage.textContent = "";
+    additionalHoursSummary.textContent =
+      "Łącznie dodatkowe godziny: 0 / 24 godz.";
+  }
+
+  function validateAdditionalHours() {
+    const isWorkDay =
+      form.querySelector('input[name="statusDay"]:checked')?.value ===
+      "workDay";
+    const total = additionalHourOptions.reduce(
+      (sum, { checkbox, select }) =>
+        sum + (checkbox.checked ? Number(select.value) : 0),
+      0
+    );
+    const higherPowerTime = form.querySelector("#higherPower").checked
+      ? Number(form.querySelector("#higherPowerTime").value)
+      : 0;
+    const scheduledTime = Number(workDayTimeInput.value);
+    additionalHoursSummary.textContent =
+      `Łącznie dodatkowe godziny: ${total} / 24 godz.`;
+    let message = "";
+
+    if (isWorkDay && total > 24) {
+      message = "Łączna liczba dodatkowych godzin nie może przekraczać 24.";
+    } else if (isWorkDay && higherPowerTime > scheduledTime) {
+      message =
+        "Liczba godzin siły wyższej nie może przekraczać godzin pracy.";
+    }
+
+    additionalHoursMessage.textContent = message;
+    additionalHoursMessage.hidden = !message;
+    return message;
+  }
+
+  function updateWorkDayOptions() {
+    const isWorkDaySelected =
+      form.querySelector('input[name="statusDay"]:checked')?.value ===
+      "workDay";
+    workDayControls.disabled = !isWorkDaySelected;
+    workDayOptions.classList.toggle("is-collapsed", !isWorkDaySelected);
+    workDayOptions.setAttribute("aria-hidden", String(!isWorkDaySelected));
+
+    if (isWorkDaySelected) {
+      if (![...workShiftInputs].some((input) => input.checked)) {
+        form.querySelector('input[name="workShift"][value="first"]').checked =
+          true;
+      }
+    } else {
+      resetWorkDayOptions();
+    }
+
+    additionalHourOptions.forEach(({ checkbox, select }) => {
+      select.disabled = !isWorkDaySelected || !checkbox.checked;
+    });
+    validateAdditionalHours();
+  }
 
   function updateHospitalSubcategories() {
     const selectedStatus = form.querySelector(
@@ -104,8 +202,15 @@ function initializeDayEditor({
       updateHospitalSubcategories();
       updateVacationSubcategories();
       updateDayOffSubcategories();
+      updateWorkDayOptions();
     });
   });
+
+  additionalHourOptions.forEach(({ checkbox, select }) => {
+    checkbox.addEventListener("change", updateWorkDayOptions);
+    select.addEventListener("change", validateAdditionalHours);
+  });
+  workDayTimeInput.addEventListener("change", validateAdditionalHours);
 
   function openDayEditor(dayIndices) {
     editingDayIndices = dayIndices;
@@ -132,6 +237,13 @@ function initializeDayEditor({
         workHoliday,
       } = firstDay.dayInfo;
       const { rate, vacationPay, hospitalRate } = month;
+      const monthTime = calculateTimeMonth(month);
+      const [nightBonusHour] = calculateNightBonus(
+        monthTime,
+        month.minSalary ?? 4666
+      );
+      const workShift =
+        firstDay.dayInfo.workShift || (backshift.status ? "second" : "first");
       const salaryDay = sumSalaryDay(
         addHours100,
         addHours120,
@@ -146,7 +258,9 @@ function initializeDayEditor({
         vacationPay,
         hospitalRate,
         bloodDonation,
-        bloodDonationRest
+        bloodDonationRest,
+        workShift,
+        nightBonusHour
       ).toFixed(2);
       const dayInfo =
         dayIndices[0] < 10 ? "0" + dayIndices[0] : dayIndices[0];
@@ -172,7 +286,8 @@ function initializeDayEditor({
         salaryDay,
         bloodDonation,
         bloodDonationRest,
-        vacation
+        vacation,
+        workShift
       );
     } else {
       const selectedDates = dayIndices
@@ -188,10 +303,11 @@ function initializeDayEditor({
     document.body.style.overflow = "hidden";
     document.body.style.position = "fixed";
     scrollModal.scrollTop = 0;
-    setTodayDate(firstDay.dayInfo);
+    setTodayDate(firstDay.dayInfo, firstDay.statusDay);
     updateHospitalSubcategories();
     updateVacationSubcategories();
     updateDayOffSubcategories();
+    updateWorkDayOptions();
   }
 
   function closeDayEditor() {
@@ -200,6 +316,10 @@ function initializeDayEditor({
     document.body.style.position = "";
     editingDayIndices = [];
     form.reset();
+    resetWorkDayOptions();
+    workDayControls.disabled = true;
+    workDayOptions.classList.add("is-collapsed");
+    workDayOptions.setAttribute("aria-hidden", "true");
   }
 
   modalWindow.addEventListener("click", (event) => {
@@ -217,6 +337,7 @@ function initializeDayEditor({
     event.preventDefault();
     const values = Object.fromEntries(new FormData(form).entries());
     if (!editingDayIndices.length) return;
+    if (validateAdditionalHours()) return;
 
     const candidateSchedule = JSON.parse(JSON.stringify(state.schedule));
     editingDayIndices.forEach((dayIndex) => {

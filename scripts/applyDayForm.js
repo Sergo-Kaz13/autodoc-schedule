@@ -6,7 +6,6 @@ import dayOffTypes from "./dayOffTypes.js";
 function applyDayForm(day, values) {
   const {
     statusDay,
-    backshift: backshiftStatus,
     higherPower: higherPowerForm,
     addHours100: addHours100Form,
     addHours50: addHours50Form,
@@ -14,6 +13,7 @@ function applyDayForm(day, values) {
     hospitalPercentage,
     vacationType,
     dayOffType,
+    workShift: selectedWorkShift,
     time100,
     time50,
     time120,
@@ -71,11 +71,13 @@ function applyDayForm(day, values) {
   }
   const appliedStatus =
     selectedVacation?.dayStatus || selectedDayOff?.dayStatus || statusDay;
+  const isWorkDay = appliedStatus === "workDay";
 
   day.statusDay = appliedStatus;
-  workDay.status = appliedStatus === "workDay";
-  workDay.time = workDay.status ? Number(workDayTime) : 0;
-  addHours100.status = appliedStatus === "addHours100";
+  workDay.status = isWorkDay;
+  workDay.scheduledTime = isWorkDay ? Number(workDayTime) : 0;
+  workDay.time = workDay.scheduledTime;
+  addHours100.status = isWorkDay && Boolean(addHours100Form);
   addHours100.time = addHours100.status ? Number(time100) : 0;
   workHoliday.status = appliedStatus === "workHoliday";
   workHoliday.day = workHoliday.status ? 1 : 0;
@@ -102,23 +104,25 @@ function applyDayForm(day, values) {
     vacation.paymentRate = selectedVacation.paymentRate;
     vacation.paymentBasis = selectedVacation.paymentBasis;
   }
-  backshift.status = Boolean(backshiftStatus);
+  const workShift = isWorkDay ? selectedWorkShift : null;
+  if (isWorkDay && !["first", "second", "night"].includes(workShift)) {
+    throw new Error("Не вибрано зміну.");
+  }
+  day.dayInfo.workShift = workShift;
+  backshift.status = workShift === "second";
 
-  addHours50.status =
-    Boolean(addHours50Form) &&
-    (appliedStatus === "workDay" || appliedStatus === "addHours100");
+  addHours50.status = Boolean(addHours50Form) && isWorkDay;
   addHours50.time = addHours50.status ? Number(time50) : 0;
-  addHours120.status =
-    Boolean(addHours120Form) &&
-    (appliedStatus === "workDay" || appliedStatus === "addHours100");
+  addHours120.status = Boolean(addHours120Form) && isWorkDay;
   addHours120.time = addHours120.status ? Number(time120) : 0;
-  higherPower.status =
-    Boolean(higherPowerForm) && appliedStatus === "workDay";
+  higherPower.status = Boolean(higherPowerForm) && isWorkDay;
   higherPower.time = higherPower.status ? Number(higherPowerTime) : 0;
 
   if (higherPower.status) {
-    workDay.time = 8 - Number(higherPowerTime);
-    if (workDay.time === 0) workDay.status = false;
+    workDay.time = Math.max(
+      0,
+      workDay.scheduledTime - Number(higherPowerTime)
+    );
   }
 }
 

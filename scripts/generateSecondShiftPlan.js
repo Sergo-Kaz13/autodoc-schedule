@@ -9,34 +9,40 @@ function generateSecondShiftPlan(
     months.forEach((month) => {
       const { days } = month;
       month.shift = shiftName;
-      days.forEach(({ numberDay, dayInfo }) => {
+      days.forEach(({ numberDay, dayInfo, statusDay }) => {
         if (numberDay === 5) {
           current = !current;
         } else if (current && numberDay !== 5 && numberDay !== 6) {
-          dayInfo.backshift.status = true;
+          setDayShift(dayInfo, statusDay, "second");
         } else {
-          dayInfo.backshift.status = false;
+          setDayShift(dayInfo, statusDay, "first");
         }
       });
     });
   } else {
     months.forEach((month, index) => {
       const { days } = month;
-      days.forEach(({ numberDay, dayInfo }) => {
+      days.forEach(({ numberDay, dayInfo, statusDay }) => {
         if (numberDay === 5) {
           current = !current;
         } else if (current && numberDay !== 5 && numberDay !== 6) {
           if (numberMonth > index) return;
-          dayInfo.backshift.status = true;
+          setDayShift(dayInfo, statusDay, "second");
         } else {
           if (numberMonth > index) return;
-          dayInfo.backshift.status = false;
+          setDayShift(dayInfo, statusDay, "first");
         }
       });
       if (numberMonth > index) return;
       month.shift = shiftName;
     });
   }
+}
+
+function setDayShift(dayInfo, statusDay, shift) {
+  const isWorkDay = statusDay === "workDay" || statusDay === "addHours100";
+  dayInfo.backshift.status = isWorkDay && shift === "second";
+  dayInfo.workShift = isWorkDay ? shift : null;
 }
 
 export default generateSecondShiftPlan;

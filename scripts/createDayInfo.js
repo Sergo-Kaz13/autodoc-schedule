@@ -21,7 +21,8 @@ function createDayInfo(
   salaryDay,
   bloodDonation = { status: false },
   bloodDonationRest = { status: false },
-  vacation = { status: false }
+  vacation = { status: false },
+  workShift = null
 ) {
   const hospitalPercentage = Number(hospital.percentage) === 100 ? 100 : 80;
   const vacationType = vacation.status
@@ -40,6 +41,15 @@ function createDayInfo(
       ? "holiday"
       : null;
   const dayOffLabel = dayOffTypes[dayOffType]?.label;
+  const selectedWorkShift =
+    workShift || (backshift.status ? "second" : "first");
+  const workShiftLabels = {
+    first: ["I zmiana", "06:00–14:00"],
+    second: ["II zmiana", "14:00–22:00"],
+    night: ["Zmiana nocna", ""],
+  };
+  const [workShiftLabel, workShiftHours] =
+    workShiftLabels[selectedWorkShift] || workShiftLabels.first;
   const showVacationSalary =
     !vacation.status ||
     vacationType === "wypoczynkowy" ||
@@ -51,21 +61,24 @@ function createDayInfo(
   </thead>
   <tbody>
     ${
-      backshift.status && (workDay.status || addHours100.status)
+      (workDay.status || addHours100.status) &&
+      (backshift.status || selectedWorkShift === "night")
         ? `
         <tr>
-          <td>друга зміна</td>
-          <td>14:00 - 22:00</td>
+          <td>${workShiftLabel}</td>
+          <td>${workShiftHours}</td>
         </tr>
       `
         : ``
     }
     ${
-      (workDay.status || addHours100.status) && !backshift.status
+      (workDay.status || addHours100.status) &&
+      !backshift.status &&
+      selectedWorkShift !== "night"
         ? `
         <tr>
-          <td>перша  зміна</td>
-          <td>06:00 - 14:00</td>
+          <td>${workShiftLabel}</td>
+          <td>${workShiftHours}</td>
         </tr>
       `
         : ``
@@ -73,8 +86,8 @@ function createDayInfo(
     ${
       workDay.status
         ? `<tr>
-      <td>Робочий день</td>
-      <td>${workDay.time} год.</td>
+      <td>Dzień roboczy</td>
+      <td>${workDay.time} godz.</td>
     </tr>`
         : ``
     }
@@ -92,8 +105,8 @@ function createDayInfo(
       addHours100.status
         ? `
       <tr>
-        <td>понаднормові 100%</td>
-        <td>${addHours100.time} год.</td>
+        <td>Nadgodziny 100%</td>
+        <td>${addHours100.time} godz.</td>
       </tr>
     `
         : ``
@@ -162,8 +175,8 @@ function createDayInfo(
       addHours50.status
         ? `
         <tr>
-          <td>понаднормові 50%</td>
-          <td>${addHours50.time} год.</td>
+          <td>Nadgodziny 50%</td>
+          <td>${addHours50.time} godz.</td>
         </tr>
       `
         : ``
@@ -172,8 +185,8 @@ function createDayInfo(
       addHours120.status
         ? `
         <tr>
-          <td>понаднормові 120%</td>
-          <td>${addHours120.time} год.</td>
+          <td>Nadgodziny 120%</td>
+          <td>${addHours120.time} godz.</td>
         </tr>
       `
         : ``
@@ -182,8 +195,8 @@ function createDayInfo(
       higherPower.status
         ? `
         <tr>
-          <td>вища сила</td>
-          <td>${higherPower.time} год.</td>
+          <td>Siła wyższa</td>
+          <td>${higherPower.time} godz.</td>
         </tr>
       `
         : ``
@@ -191,7 +204,7 @@ function createDayInfo(
     ${
       showVacationSalary
         ? `<tr class="salaryDay">
-      <td>дохід брутто</td>
+      <td>Wynagrodzenie brutto</td>
       <td>${salaryDay} zl</td>
     </tr>`
         : ""

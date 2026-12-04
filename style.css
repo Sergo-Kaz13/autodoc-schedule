@@ -261,6 +261,14 @@ select {
   color: #333;
 }
 
+.nightShift.scheduleItemWork::after {
+  content: "noc";
+  text-align: center;
+  font-size: 9px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
 .scheduleItem100 {
   text-align: center;
   background: #43a047;
@@ -1070,6 +1078,194 @@ select {
   justify-content: center;
   min-height: 40px;
   font-weight: 700;
+}
+
+.workDayOptions {
+  display: grid;
+  grid-template-rows: 1fr;
+  margin-left: 12px;
+  opacity: 1;
+  overflow: hidden;
+  transition:
+    grid-template-rows 0.24s ease,
+    opacity 0.2s ease,
+    margin 0.24s ease;
+}
+
+.workDayOptions.is-collapsed {
+  grid-template-rows: 0fr;
+  margin-top: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+#form #workDayControls {
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 12px 0 0;
+  border: 0;
+  overflow: hidden;
+}
+
+#form #workDayControls:disabled {
+  opacity: 0.55;
+}
+
+.workDayHoursField,
+.hoursSelectLabel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.workDayHoursField {
+  min-height: 46px;
+  padding: 0 10px;
+}
+
+.workDayHoursField select,
+.hoursSelectLabel select {
+  min-width: 76px;
+  min-height: 40px;
+  padding: 6px 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 9px;
+  background: #fff;
+  color: #1e293b;
+  font: inherit;
+}
+
+.workDaySection {
+  margin-top: 10px;
+}
+
+.workDaySectionTitle {
+  display: block;
+  margin: 0 0 6px 10px;
+  color: #64748b;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.shiftSegments {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+  padding: 4px;
+  border-radius: 12px;
+  background: #f1f5f9;
+}
+
+.shiftSegment {
+  position: relative;
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9px;
+  color: #475569;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  transition:
+    background-color 0.18s ease,
+    box-shadow 0.18s ease,
+    color 0.18s ease;
+}
+
+.shiftSegment input {
+  position: absolute;
+  width: 1px !important;
+  height: 1px !important;
+  margin: 0 !important;
+  opacity: 0;
+}
+
+.shiftSegment:has(input:checked) {
+  background: #fff;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.16);
+  color: #1d4ed8;
+}
+
+.shiftSegment:has(input:focus-visible) {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}
+
+.workDayOptionRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  min-height: 48px;
+  align-items: center;
+  gap: 10px;
+  padding: 3px 8px;
+  border-radius: 10px;
+}
+
+.workDayOptionRow:has(input:checked) {
+  background: #f8fafc;
+}
+
+.workDayCheckboxLabel {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+#form .workDayCheckboxLabel input[type="checkbox"] {
+  flex: 0 0 20px;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: #2563eb;
+}
+
+.hoursSelectLabel {
+  justify-content: flex-end;
+  color: #64748b;
+  font-size: 12px;
+}
+
+.hoursSelectLabel select {
+  min-width: 68px;
+}
+
+#form .hoursSelectLabel select:disabled {
+  background: #f1f5f9;
+  color: #94a3b8;
+}
+
+.additionalHoursSection {
+  margin-top: 14px;
+  padding-left: 10px;
+  border-left: 2px solid #bfdbfe;
+}
+
+.hoursValidationMessage {
+  margin: 6px 8px 0;
+  color: #b91c1c;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.additionalHoursSummary {
+  margin: 6px 8px 0;
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.hoursValidationMessage[hidden] {
+  display: none;
 }
 
 .activeYear {

@@ -3,6 +3,9 @@ function calculateTimeMonth(month) {
 
   const allTime = {
     workDayTime: 0,
+    nightShiftTime: 0,
+    nightShift100Time: 0,
+    nightShift50Time: 0,
     dayTime100: 0,
     dayTime50: 0,
     dayTime120: 0,
@@ -20,6 +23,15 @@ function calculateTimeMonth(month) {
 
   days.forEach((day) => {
     const { dayInfo } = day;
+    if (dayInfo.workDay?.status && dayInfo.workShift === "night") {
+      allTime.nightShiftTime += dayInfo.workDay.time;
+      if (dayInfo.addHours100?.status) {
+        allTime.nightShift100Time += dayInfo.addHours100.time;
+      }
+      if (dayInfo.addHours50?.status) {
+        allTime.nightShift50Time += dayInfo.addHours50.time;
+      }
+    }
 
     for (const key in dayInfo) {
       switch (key) {

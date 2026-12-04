@@ -49,6 +49,7 @@ export function createSchedule(year, decemberData = null) {
           workDay: {
             status: workStatus,
             time: time,
+            scheduledTime: time,
           },
           weekend: {
             status: weekendStatus,
@@ -90,6 +91,7 @@ export function createSchedule(year, decemberData = null) {
           backshift: {
             status: false,
           },
+          workShift: workStatus ? "first" : null,
           higherPower: {
             status: false,
             time: 0,

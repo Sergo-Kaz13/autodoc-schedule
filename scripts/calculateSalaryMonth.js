@@ -26,9 +26,26 @@ function calculateSalaryMonth(
   };
   const time = calculateTimeMonth(activeMonth);
 
-  salary.sumWorkPrice = sumSalaryHoursType(time.workDayTime, rate);
-  salary.sumDayTime100Price = sumSalaryHoursType(time.dayTime100, rate, 1, 2);
-  salary.sumTime50Price = sumSalaryHoursType(time.dayTime50, rate, 1, 1.5);
+  salary.sumWorkPrice = Number(
+    (
+      sumSalaryHoursType(time.workDayTime, rate) +
+      (time.nightShiftTime
+        ? sumSalaryHoursType(time.nightShiftTime, nightBonusHour)
+        : 0)
+    ).toFixed(2)
+  );
+  salary.sumDayTime100Price = Number(
+    (
+      sumSalaryHoursType(time.dayTime100, rate, 1, 2) +
+      sumSalaryHoursType(time.nightShift100Time, nightBonusHour)
+    ).toFixed(2)
+  );
+  salary.sumTime50Price = Number(
+    (
+      sumSalaryHoursType(time.dayTime50, rate, 1, 1.5) +
+      sumSalaryHoursType(time.nightShift50Time, nightBonusHour)
+    ).toFixed(2)
+  );
   salary.sumTime120Price = sumSalaryHoursType(
     time.dayTime120,
     rate,
