@@ -9,11 +9,11 @@ function initializeDaySelection({ state, scheduleBlock, openDayEditor }) {
 
   function updateControls() {
     toggleMultiSelect.textContent = state.multiSelectMode
-      ? "Завершити вибір"
-      : "Вибрати кілька днів";
+      ? "Zakończ wybór"
+      : "Wybierz kilka dni";
     multiSelectControls.hidden =
       !state.multiSelectMode && state.selectedDayIndices.size === 0;
-    selectedDaysCount.textContent = `Вибрано: ${state.selectedDayIndices.size}`;
+    selectedDaysCount.textContent = `Wybrano: ${state.selectedDayIndices.size}`;
     editSelectedDays.disabled = state.selectedDayIndices.size === 0;
   }
 

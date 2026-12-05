@@ -261,6 +261,24 @@ select {
   color: #333;
 }
 
+.nightShift.scheduleItemWork {
+  background: #6366f1;
+  color: #ffffff;
+  border: 1px solid #4f46e5;
+  box-shadow: inset 0 -3px 0 rgba(49, 46, 129, 0.24);
+}
+
+.nightShift.scheduleItem100 {
+  background: #6366f1;
+  color: #ffffff;
+  border: 1px solid #4f46e5;
+}
+
+.nightShift.scheduleItemWork .blockData,
+.nightShift.scheduleItem100 .blockData {
+  color: #ffffff;
+}
+
 .nightShift.scheduleItemWork::after {
   content: "noc";
   text-align: center;
