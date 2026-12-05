@@ -69,28 +69,33 @@
           aria-labelledby="dayEditorTitle"
         >
           <header class="dayEditorHeader">
-            <h2 id="dayEditorTitle">Edytuj typ dnia</h2>
-            <button
-              type="button"
-              id="resetDayEditor"
-              class="btnReset"
-              aria-label="Resetuj zmiany do stanu początkowego"
-              disabled
-            >
-              Resetuj
-            </button>
-            <button
-              type="button"
-              class="btnClose"
-              aria-label="Anuluj i zamknij"
-            >
-              ×
-            </button>
+            <div class="dayEditorTitleRow">
+              <h2 id="dayEditorTitle">Edytuj typ dnia</h2>
+              <button
+                type="button"
+                id="resetDayEditor"
+                class="btnReset"
+                aria-label="Resetuj zmiany do stanu początkowego"
+                disabled
+              >
+                Resetuj
+              </button>
+              <button
+                type="button"
+                class="btnClose"
+                aria-label="Anuluj i zamknij"
+              >
+                ×
+              </button>
+            </div>
+            <div
+              id="dayEditorSummary"
+              class="dayEditorSummary"
+              aria-label="Informacja o wybranym dniu"
+            ></div>
           </header>
 
           <div class="dayEditorBody">
-            <table class="dayInfoTable"></table>
-
             <div class="formBlock">
               <div class="formBlockHidden">
                 <form id="form">

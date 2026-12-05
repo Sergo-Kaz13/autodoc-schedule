@@ -28,6 +28,7 @@ function initializeDayEditor({
   let bodyScrollPosition = 0;
   let isSaving = false;
   const modalBody = modalWindow.querySelector(".dayEditorBody");
+  const dayEditorSummary = modalWindow.querySelector("#dayEditorSummary");
   const cancelButton = modalWindow.querySelector("#cancelDayEditor");
   const saveButton = modalWindow.querySelector("#saveDayEditor");
   const resetButton = modalWindow.querySelector("#resetDayEditor");
@@ -63,6 +64,95 @@ function initializeDayEditor({
     if (resetButton) {
       resetButton.disabled = isSaving || !dirty;
     }
+  }
+
+  function updateDayPreview() {
+    if (!dayEditorSummary || !editingDayIndices.length) return;
+
+    if (editingDayIndices.length > 1) {
+      const dateLabels = editingDayIndices
+        .slice(0, 3)
+        .map((dayIndex) => String(dayIndex).padStart(2, "0"))
+        .join(", ");
+      const remaining = editingDayIndices.length - 3;
+      dayEditorSummary.innerHTML = `
+        <div class="daySummaryTop">
+          <time class="daySummaryDate">${editingDayIndices.length} dni · ${dateLabels}${remaining > 0 ? ` +${remaining}` : ""}</time>
+          <div class="daySummarySalary" role="status" aria-live="polite" aria-atomic="true">
+            <span class="daySummarySalaryLabel">Brutto</span>
+            <strong>— <small>zł</small></strong>
+          </div>
+        </div>
+        <div class="daySummaryChips">
+          <span class="daySummaryChip">Zastosuj do zaznaczonych dni</span>
+        </div>
+      `;
+      return;
+    }
+
+    const values = Object.fromEntries(new FormData(form).entries());
+    const month = state.schedule[state.year].months[state.month];
+    const dayIndex = editingDayIndices[0];
+    const previewDay = cloneValue(month.days[dayIndex - 1]);
+
+    try {
+      applyDayForm(previewDay, values);
+    } catch {
+      return;
+    }
+
+    const monthTime = calculateTimeMonth({
+      ...month,
+      days: month.days.map((day, index) =>
+        index === dayIndex - 1 ? previewDay : day
+      ),
+    });
+    const [nightBonusHour] = calculateNightBonus(
+      monthTime,
+      month.minSalary ?? 4666
+    );
+    const info = previewDay.dayInfo;
+    const salaryDay = sumSalaryDay(
+      info.addHours100,
+      info.addHours120,
+      info.addHours50,
+      info.birthday,
+      info.higherPower,
+      info.hospital,
+      info.leaveOnRequest,
+      info.workDay,
+      info.workHoliday,
+      month.rate,
+      month.vacationPay,
+      month.hospitalRate,
+      info.bloodDonation,
+      info.bloodDonationRest,
+      info.workShift,
+      nightBonusHour
+    ).toFixed(2);
+
+    dayEditorSummary.innerHTML = createDayInfo(
+      info.addHours100,
+      info.addHours120,
+      info.addHours50,
+      info.backshift,
+      info.birthday,
+      info.higherPower,
+      info.holiday,
+      info.hospital,
+      info.leaveOnRequest,
+      info.weekend,
+      info.workDay,
+      info.workHoliday,
+      dayIndex,
+      state.month + 1,
+      salaryDay,
+      info.bloodDonation,
+      info.bloodDonationRest,
+      info.vacation,
+      info.workShift,
+      state.year
+    );
   }
 
   function getFocusableElements() {
@@ -278,19 +368,36 @@ function initializeDayEditor({
       updateVacationSubcategories();
       updateDayOffSubcategories();
       updateWorkDayOptions();
+      updateDayPreview();
+      refreshSaveButton();
     });
   });
 
   additionalHourOptions.forEach(({ checkbox, select }) => {
-    checkbox.addEventListener("change", updateWorkDayOptions);
-    select.addEventListener("change", validateAdditionalHours);
+    checkbox.addEventListener("change", () => {
+      updateWorkDayOptions();
+      updateDayPreview();
+      refreshSaveButton();
+    });
+    select.addEventListener("change", () => {
+      validateAdditionalHours();
+      updateDayPreview();
+      refreshSaveButton();
+    });
   });
   workDayTimeInput.addEventListener("change", () => {
     validateAdditionalHours();
+    updateDayPreview();
     refreshSaveButton();
   });
-  form.addEventListener("change", refreshSaveButton);
-  form.addEventListener("input", refreshSaveButton);
+  form.addEventListener("change", () => {
+    updateDayPreview();
+    refreshSaveButton();
+  });
+  form.addEventListener("input", () => {
+    updateDayPreview();
+    refreshSaveButton();
+  });
 
   function openDayEditor(dayIndices) {
     previouslyFocusedElement =
@@ -305,88 +412,10 @@ function initializeDayEditor({
     const firstDay = month.days[dayIndices[0] - 1];
     form.reset();
 
-    if (dayIndices.length === 1) {
-      const {
-        addHours100,
-        addHours120,
-        addHours50,
-        backshift,
-        birthday,
-        bloodDonation = { status: false },
-        bloodDonationRest = { status: false },
-        higherPower,
-        holiday,
-        hospital,
-        leaveOnRequest,
-        vacation = { status: false },
-        weekend,
-        workDay,
-        workHoliday,
-      } = firstDay.dayInfo;
-      const { rate, vacationPay, hospitalRate } = month;
-      const monthTime = calculateTimeMonth(month);
-      const [nightBonusHour] = calculateNightBonus(
-        monthTime,
-        month.minSalary ?? 4666
-      );
-      const workShift =
-        firstDay.dayInfo.workShift || (backshift.status ? "second" : "first");
-      const salaryDay = sumSalaryDay(
-        addHours100,
-        addHours120,
-        addHours50,
-        birthday,
-        higherPower,
-        hospital,
-        leaveOnRequest,
-        workDay,
-        workHoliday,
-        rate,
-        vacationPay,
-        hospitalRate,
-        bloodDonation,
-        bloodDonationRest,
-        workShift,
-        nightBonusHour
-      ).toFixed(2);
-      const dayInfo =
-        dayIndices[0] < 10 ? "0" + dayIndices[0] : dayIndices[0];
-      const monthInfo = state.month + 1;
-      const monthInfoStr =
-        monthInfo < 10 ? "0" + monthInfo : monthInfo;
-
-      dayInfoTable.innerHTML = createDayInfo(
-        addHours100,
-        addHours120,
-        addHours50,
-        backshift,
-        birthday,
-        higherPower,
-        holiday,
-        hospital,
-        leaveOnRequest,
-        weekend,
-        workDay,
-        workHoliday,
-        dayInfo,
-        monthInfoStr,
-        salaryDay,
-        bloodDonation,
-        bloodDonationRest,
-        vacation,
-        workShift
-      );
-    } else {
-      const selectedDates = dayIndices
-        .map((day) => `${day}.${String(state.month + 1).padStart(2, "0")}`)
-        .join(", ");
-      dayInfoTable.innerHTML = `
-        <thead><tr><th>Зміни для ${dayIndices.length} днів</th></tr></thead>
-        <tbody><tr><td>${selectedDates}</td></tr></tbody>
-      `;
-    }
-
     modalWindow.classList.add("listItemsShow");
+    modalWindow
+      .querySelector(".listItemsEvents")
+      ?.classList.remove("is-compact");
     lockPageScroll();
     modalBody.scrollTop = 0;
     scrollModal.scrollTop = 0;
@@ -395,6 +424,7 @@ function initializeDayEditor({
     updateVacationSubcategories();
     updateDayOffSubcategories();
     updateWorkDayOptions();
+    updateDayPreview();
     initialState = cloneValue(serializeForm());
     draft = cloneValue(initialState);
     refreshSaveButton();
@@ -403,6 +433,9 @@ function initializeDayEditor({
 
   function closeDayEditor() {
     modalWindow.classList.remove("listItemsShow");
+    modalWindow
+      .querySelector(".listItemsEvents")
+      ?.classList.remove("is-compact");
     unlockPageScroll();
     editingDayIndices = [];
     initialState = null;
@@ -465,6 +498,7 @@ function initializeDayEditor({
     updateVacationSubcategories();
     updateDayOffSubcategories();
     updateWorkDayOptions();
+    updateDayPreview();
     draft = cloneValue(initialState);
     refreshSaveButton();
 
@@ -511,6 +545,11 @@ function initializeDayEditor({
   updateModalViewport();
   window.visualViewport?.addEventListener("resize", updateModalViewport);
   window.addEventListener("resize", updateModalViewport);
+  modalBody.addEventListener("scroll", () => {
+    modalWindow
+      .querySelector(".listItemsEvents")
+      ?.classList.toggle("is-compact", modalBody.scrollTop > 24);
+  });
 
   document.addEventListener("focusin", (event) => {
     if (
