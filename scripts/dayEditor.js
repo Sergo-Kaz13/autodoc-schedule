@@ -278,6 +278,25 @@ function initializeDayEditor({
     const isWorkDaySelected =
       form.querySelector('input[name="statusDay"]:checked')?.value ===
       "workDay";
+    const addHours100Checkbox = form.querySelector("#addHours100");
+    const higherPowerCheckbox = form.querySelector("#higherPower");
+    const higherPowerSelect = form.querySelector("#higherPowerTime");
+    const time100Select = form.querySelector("#time100");
+    const hasFullDayOvertime = Boolean(addHours100Checkbox.checked);
+    const hasHigherPower = Boolean(higherPowerCheckbox.checked);
+
+    if (isWorkDaySelected && hasFullDayOvertime && hasHigherPower) {
+      higherPowerCheckbox.checked = false;
+    }
+    higherPowerCheckbox.disabled =
+      !isWorkDaySelected || hasFullDayOvertime;
+    addHours100Checkbox.disabled =
+      !isWorkDaySelected || higherPowerCheckbox.checked;
+    higherPowerSelect.disabled =
+      !isWorkDaySelected || !higherPowerCheckbox.checked;
+    time100Select.disabled =
+      !isWorkDaySelected || !addHours100Checkbox.checked;
+
     workDayControls.disabled = !isWorkDaySelected;
     workDayOptions.classList.toggle("is-collapsed", !isWorkDaySelected);
     workDayOptions.setAttribute("aria-hidden", String(!isWorkDaySelected));

@@ -49,7 +49,7 @@ function createDayInfo(
   const shift = {
     first: ["I zmiana", "06:00–14:00"],
     second: ["II zmiana", "14:00–22:00"],
-    night: ["Zmiana nocna", ""],
+    night: ["Zmiana nocna", "22:00–06:00"],
   }[selectedShift] || ["I zmiana", "06:00–14:00"];
 
   const vacationType = vacation.status
@@ -78,11 +78,6 @@ function createDayInfo(
   if (isWorking) {
     chips.push(
       `<span class="daySummaryChip daySummaryChipShift"><span aria-hidden="true">◷</span>${shift[0]}${shift[1] ? ` · ${shift[1]}` : ""}</span>`
-    );
-  }
-  if (workDay.status) {
-    chips.push(
-      `<span class="daySummaryChip"><span aria-hidden="true">●</span>Dzień roboczy · ${workDay.time} godz.</span>`
     );
   }
   if (addHours100.status) {
