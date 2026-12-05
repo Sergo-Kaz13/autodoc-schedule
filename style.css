@@ -91,16 +91,6 @@ select {
   box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
 }
 
-.appTitle {
-  font-size: 20px;
-  color: #222;
-  text-transform: uppercase;
-  text-align: center;
-  padding: 5px;
-  letter-spacing: 1;
-  font-weight: 700;
-}
-
 .schedule {
   display: -ms-grid;
   display: grid;
@@ -118,37 +108,24 @@ select {
   border-radius: 10px;
   overflow: hidden;
   min-height: 50px;
-  display: -webkit-box;
-  display: -ms-flexbox;
   display: flex;
   flex-direction: column;
-  -webkit-box-pack: center;
-  -ms-flex-pack: center;
   justify-content: center;
   align-items: center;
   padding: 6px;
-  border-radius: 10px;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
 }
 
 .scheduleItem {
   position: relative;
-  display: -webkit-box;
-  display: -ms-flexbox;
   display: flex;
   flex-direction: column;
-  -webkit-box-pack: center;
-  -ms-flex-pack: center;
   justify-content: center;
   align-items: center;
   overflow: hidden;
   min-height: 50px;
-  -webkit-transition: all ease-in-out 0.28s;
-  -o-transition: all ease-in-out 0.28s;
   transition: all ease-in-out 0.28s;
   cursor: pointer;
-
-  /* ... */
   gap: 2px;
   padding: 6px;
   font-size: 0.85rem;
@@ -156,18 +133,20 @@ select {
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
 }
 
+
 .multiSelectToolbar {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  margin: 12px 0 15px;
+  margin: 4px 0 6px;
 }
 
 .multiSelectToolbar button {
   border: 0;
   border-radius: 6px;
+  min-height: 44px;
   padding: 8px 12px;
   background: #e8eef5;
   color: #234;
@@ -735,7 +714,7 @@ select {
   padding: 0;
 }
 
-.currentDate .blockData {
+.scheduleItem.currentDate .blockData {
   color: #ccff00;
   animation: pulse 2s infinite;
 }
@@ -1598,31 +1577,36 @@ select {
   }
 }
 
+.appTitle {
+  font-size: 18px;
+  color: #222;
+  text-transform: uppercase;
+  text-align: center;
+  margin: 0 0 2px;
+  padding: 1px 5px;
+  letter-spacing: 0.5px;
+  font-weight: 700;
+}
+
 .activeYear {
   text-align: center;
-  font-size: 18px;
+  font-size: 14px;
   font-weight: 600;
   color: #555;
-  margin: 4px 0;
+  margin: 0;
 }
 
 .activeMonth {
-  display: -webkit-box;
-  display: -ms-flexbox;
   display: flex;
-  -webkit-box-align: center;
-  -ms-flex-align: center;
   align-items: center;
-  -webkit-box-pack: center;
-  -ms-flex-pack: center;
   justify-content: center;
-  gap: 15px;
+  gap: 8px;
   color: #000;
-  font-size: 22px;
+  font-size: 20px;
   font-weight: bold;
-  letter-spacing: 2;
+  letter-spacing: 0.5px;
   text-transform: uppercase;
-  margin: 4px 0 10px;
+  margin: 0 0 4px;
 }
 
 .btnLeft,
@@ -1630,7 +1614,9 @@ select {
   background-color: #f0f0f0;
   border: none;
   font-size: 18px;
-  padding: 8px 12px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 6px 10px;
   border-radius: 8px;
   cursor: pointer;
   transition: background-color 0.2s ease;
@@ -1641,24 +1627,22 @@ select {
   background-color: #d9d9d9;
 }
 
-/* .monthItem {
-  letter-spacing: 2px;
-  font-size: 20px;
-} */
-
 .nameDays {
-  display: -ms-grid;
   display: grid;
-  -ms-grid-columns: 1fr 5px 1fr 5px 1fr 5px 1fr 5px 1fr 5px 1fr 5px 1fr;
   grid-template-columns: repeat(7, 1fr);
   gap: 5px;
   text-align: center;
-  margin-bottom: 5px;
+  margin-bottom: 6px;
 }
 
 .nameDay {
   background: #ddd;
-  padding: 10px;
+  min-height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 8px 4px;
   color: #333;
   font-size: 16px;
   font-weight: 700;
@@ -1666,6 +1650,11 @@ select {
   border-radius: 5px;
   cursor: pointer;
   transition: 0.28s;
+}
+
+.nameDay:nth-last-child(-n + 2) {
+  background: #f1f5f9;
+  color: #64748b;
 }
 
 .blindBlock {
@@ -1775,29 +1764,6 @@ select {
   font-size: 14px;
 }
 
-.shift {
-  display: flex;
-  justify-content: center;
-  margin-left: 0;
-}
-
-#shiftOptions {
-  padding: 4px 30px;
-  margin: 0 0 15px 0;
-  font-size: 16px;
-  border-radius: 8px;
-  border: 1px solid #d1d5db;
-  background-color: #ede9fe;
-  color: #6b21a8;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
-  appearance: none; /* прибирає дефолтну стрілку */
-  background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 5'%3E%3Cpath fill='%23111827' d='M2 0L0 2h4z'/%3E%3C/svg%3E");
-  background-repeat: no-repeat;
-  background-position: right 10px center;
-  background-size: 12px;
-  cursor: pointer;
-  transition: background-color 0.3s;
-}
 
 .actualSalary {
   display: none;
@@ -1817,4 +1783,48 @@ select {
 
 .activeYearSalaryStats {
   display: block;
+}
+
+.shift {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-left: 0;
+}
+
+.shift strong {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.shift strong::before {
+  content: "";
+  position: absolute;
+  left: 10px;
+  z-index: 1;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #6366f1;
+  pointer-events: none;
+}
+
+#shiftOptions {
+  min-height: 44px;
+  padding: 4px 34px 4px 24px;
+  margin: 0 0 4px 0;
+  font-size: 16px;
+  border-radius: 8px;
+  border: 1px solid #d1d5db;
+  background-color: #ede9fe;
+  color: #6b21a8;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  appearance: none;
+  background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 5'%3E%3Cpath fill='%23111827' d='M0 2h4L2 5z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  background-size: 12px;
+  cursor: pointer;
+  transition: background-color 0.3s;
 }
