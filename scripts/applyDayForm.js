@@ -124,6 +124,14 @@ function applyDayForm(day, values) {
       workDay.scheduledTime - Number(higherPowerTime)
     );
   }
+
+  if (
+    addHours100.status &&
+    addHours100.time >= workDay.scheduledTime &&
+    workDay.scheduledTime > 0
+  ) {
+    workDay.time = 0;
+  }
 }
 
 export default applyDayForm;

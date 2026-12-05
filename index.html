@@ -62,19 +62,38 @@
       </div>
 
       <div class="listItemsBlock">
-        <div class="listItemsEvents">
-          <span class="btnClose">❌</span>
+        <div
+          class="listItemsEvents"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="dayEditorTitle"
+        >
+          <header class="dayEditorHeader">
+            <h2 id="dayEditorTitle">Edytuj typ dnia</h2>
+            <button
+              type="button"
+              id="resetDayEditor"
+              class="btnReset"
+              aria-label="Resetuj zmiany do stanu początkowego"
+              disabled
+            >
+              Resetuj
+            </button>
+            <button
+              type="button"
+              class="btnClose"
+              aria-label="Anuluj i zamknij"
+            >
+              ×
+            </button>
+          </header>
 
-          <table class="dayInfoTable"></table>
+          <div class="dayEditorBody">
+            <table class="dayInfoTable"></table>
 
-          <div class="formBlock">
-            <div class="formTitle">
-              <span class="formTitleText">Edytuj typ dnia</span>
-              <span class="formTitleIcon">👇</span>
-            </div>
-
-            <div class="formBlockHidden">
-              <form id="form">
+            <div class="formBlock">
+              <div class="formBlockHidden">
+                <form id="form">
                 <div class="listItemsBlockOne">
                   <div class="medicalLeaveGroup workDayGroup">
                     <div class="medicalLeaveOption">
@@ -573,12 +592,31 @@
 
                 </div>
 
-                <div class="formBlockBtn">
-                  <button type="submit" class="btnSubmit">Zapisz</button>
-                </div>
-              </form>
+                </form>
+              </div>
             </div>
           </div>
+
+          <footer class="dayEditorFooter">
+            <button type="button" id="cancelDayEditor" class="btnCancel">
+              Anuluj
+            </button>
+            <button
+              type="submit"
+              form="form"
+              id="saveDayEditor"
+              class="btnSubmit"
+              disabled
+            >
+              Zapisz
+            </button>
+          </footer>
+          <span
+            id="dayEditorLiveStatus"
+            class="visuallyHidden"
+            aria-live="polite"
+            aria-atomic="true"
+          ></span>
         </div>
       </div>
 

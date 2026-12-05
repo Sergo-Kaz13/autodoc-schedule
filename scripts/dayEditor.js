@@ -22,6 +22,81 @@ function initializeDayEditor({
   resetSelection,
 }) {
   let editingDayIndices = [];
+  let initialState = null;
+  let draft = null;
+  let previouslyFocusedElement = null;
+  let bodyScrollPosition = 0;
+  let isSaving = false;
+  const modalBody = modalWindow.querySelector(".dayEditorBody");
+  const cancelButton = modalWindow.querySelector("#cancelDayEditor");
+  const saveButton = modalWindow.querySelector("#saveDayEditor");
+  const resetButton = modalWindow.querySelector("#resetDayEditor");
+  const closeButton = modalWindow.querySelector(".btnClose");
+  const liveStatus = modalWindow.querySelector("#dayEditorLiveStatus");
+
+  function serializeForm() {
+    return [...new FormData(form).entries()];
+  }
+
+  function cloneValue(value) {
+    if (typeof structuredClone === "function") {
+      return structuredClone(value);
+    }
+    return JSON.parse(JSON.stringify(value));
+  }
+
+  function isDirty() {
+    if (!initialState || !draft) return false;
+    return JSON.stringify(draft) !== JSON.stringify(initialState);
+  }
+
+  function refreshSaveButton() {
+    draft = serializeForm();
+    const dirty = isDirty();
+    if (saveButton) {
+      saveButton.disabled =
+        isSaving ||
+        !editingDayIndices.length ||
+        !dirty ||
+        Boolean(validateAdditionalHours());
+    }
+    if (resetButton) {
+      resetButton.disabled = isSaving || !dirty;
+    }
+  }
+
+  function getFocusableElements() {
+    return Array.from(
+      modalWindow.querySelectorAll(
+        'button:not([disabled]), input:not([disabled]), select:not([disabled]), [href], [tabindex]:not([tabindex="-1"])'
+      )
+    ).filter(
+      (element) =>
+        element.offsetParent !== null &&
+        element.getAttribute("aria-hidden") !== "true"
+    );
+  }
+
+  function focusModal() {
+    const focusable = getFocusableElements();
+    (closeButton || focusable[0] || modalWindow).focus();
+  }
+
+  function unlockPageScroll() {
+    document.body.style.overflow = "";
+    document.body.style.position = "";
+    document.body.style.top = "";
+    document.body.style.width = "";
+    window.scrollTo(0, bodyScrollPosition);
+  }
+
+  function lockPageScroll() {
+    bodyScrollPosition = window.scrollY;
+    document.body.style.overflow = "hidden";
+    document.body.style.position = "fixed";
+    document.body.style.top = `-${bodyScrollPosition}px`;
+    document.body.style.width = "100%";
+  }
   const hospitalSubcategories = form.querySelector("#hospitalSubcategories");
   const statusDayInputs = form.querySelectorAll('input[name="statusDay"]');
   const hospitalPercentageInputs = form.querySelectorAll(
@@ -210,10 +285,22 @@ function initializeDayEditor({
     checkbox.addEventListener("change", updateWorkDayOptions);
     select.addEventListener("change", validateAdditionalHours);
   });
-  workDayTimeInput.addEventListener("change", validateAdditionalHours);
+  workDayTimeInput.addEventListener("change", () => {
+    validateAdditionalHours();
+    refreshSaveButton();
+  });
+  form.addEventListener("change", refreshSaveButton);
+  form.addEventListener("input", refreshSaveButton);
 
   function openDayEditor(dayIndices) {
+    previouslyFocusedElement =
+      document.activeElement instanceof HTMLElement
+        ? document.activeElement
+        : null;
     editingDayIndices = dayIndices;
+    initialState = null;
+    draft = null;
+    isSaving = false;
     const month = state.schedule[state.year].months[state.month];
     const firstDay = month.days[dayIndices[0] - 1];
     form.reset();
@@ -300,44 +387,185 @@ function initializeDayEditor({
     }
 
     modalWindow.classList.add("listItemsShow");
-    document.body.style.overflow = "hidden";
-    document.body.style.position = "fixed";
+    lockPageScroll();
+    modalBody.scrollTop = 0;
     scrollModal.scrollTop = 0;
     setTodayDate(firstDay.dayInfo, firstDay.statusDay);
     updateHospitalSubcategories();
     updateVacationSubcategories();
     updateDayOffSubcategories();
     updateWorkDayOptions();
+    initialState = cloneValue(serializeForm());
+    draft = cloneValue(initialState);
+    refreshSaveButton();
+    requestAnimationFrame(focusModal);
   }
 
   function closeDayEditor() {
     modalWindow.classList.remove("listItemsShow");
-    document.body.style.overflow = "auto";
-    document.body.style.position = "";
+    unlockPageScroll();
     editingDayIndices = [];
+    initialState = null;
+    draft = null;
+    isSaving = false;
     form.reset();
     resetWorkDayOptions();
     workDayControls.disabled = true;
     workDayOptions.classList.add("is-collapsed");
     workDayOptions.setAttribute("aria-hidden", "true");
+    if (saveButton) {
+      saveButton.disabled = true;
+      saveButton.textContent = "Zapisz";
+    }
+    if (resetButton) {
+      resetButton.disabled = true;
+    }
+    if (
+      previouslyFocusedElement &&
+      typeof previouslyFocusedElement.focus === "function"
+    ) {
+      previouslyFocusedElement.focus();
+    }
+    previouslyFocusedElement = null;
   }
+
+  function cancelDayEditor() {
+    closeDayEditor();
+  }
+
+  function resetDayEditor() {
+    if (!initialState || !isDirty() || isSaving) return;
+
+    form.reset();
+    form
+      .querySelectorAll('input[type="radio"], input[type="checkbox"]')
+      .forEach((input) => {
+        input.checked = false;
+      });
+
+    initialState.forEach(([name, value]) => {
+      const elements = form.elements.namedItem(name);
+      if (!elements) return;
+      const controls =
+        typeof elements.length === "number" && !elements.tagName
+          ? [...elements]
+          : [elements];
+
+      controls.forEach((control) => {
+        if (!control) return;
+        if (control.type === "radio" || control.type === "checkbox") {
+          control.checked = control.value === value;
+        } else if (control.tagName === "SELECT") {
+          control.value = value;
+        }
+      });
+    });
+
+    updateHospitalSubcategories();
+    updateVacationSubcategories();
+    updateDayOffSubcategories();
+    updateWorkDayOptions();
+    draft = cloneValue(initialState);
+    refreshSaveButton();
+
+    if (liveStatus) {
+      liveStatus.textContent = "";
+      requestAnimationFrame(() => {
+        liveStatus.textContent = "Zmiany zostały zresetowane";
+      });
+    }
+
+    requestAnimationFrame(() => {
+      const firstField = modalWindow.querySelector(
+        '#form input:not([disabled]), #form select:not([disabled])'
+      );
+      firstField?.focus();
+    });
+  }
+
+  resetButton.addEventListener("click", resetDayEditor);
 
   modalWindow.addEventListener("click", (event) => {
     const target = event.target;
     if (
       target instanceof Element &&
-      (target.classList.contains("btnClose") ||
+      (target === closeButton ||
         target.classList.contains("listItemsBlock"))
     ) {
-      closeDayEditor();
+      cancelDayEditor();
+    }
+  });
+  cancelButton.addEventListener("click", cancelDayEditor);
+
+  function updateModalViewport() {
+    const viewportHeight =
+      window.visualViewport?.height ??
+      window.innerHeight ??
+      document.documentElement.clientHeight;
+    modalWindow.style.setProperty(
+      "--modal-viewport-height",
+      `${Math.round(viewportHeight)}px`
+    );
+  }
+
+  updateModalViewport();
+  window.visualViewport?.addEventListener("resize", updateModalViewport);
+  window.addEventListener("resize", updateModalViewport);
+
+  document.addEventListener("focusin", (event) => {
+    if (
+      modalWindow.classList.contains("listItemsShow") &&
+      modalBody.contains(event.target)
+    ) {
+      requestAnimationFrame(() => {
+        event.target.scrollIntoView({
+          block: "nearest",
+          inline: "nearest",
+        });
+      });
+    }
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (!modalWindow.classList.contains("listItemsShow")) return;
+
+    if (event.key === "Escape") {
+      event.preventDefault();
+      cancelDayEditor();
+      return;
+    }
+
+    if (event.key !== "Tab") return;
+    const focusable = getFocusableElements();
+    if (!focusable.length) {
+      event.preventDefault();
+      modalWindow.focus();
+      return;
+    }
+
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
     }
   });
 
   form.addEventListener("submit", (event) => {
     event.preventDefault();
+    if (isSaving || saveButton.disabled) return;
     const values = Object.fromEntries(new FormData(form).entries());
     if (!editingDayIndices.length) return;
     if (validateAdditionalHours()) return;
+
+    isSaving = true;
+    if (saveButton) {
+      saveButton.disabled = true;
+      saveButton.textContent = "Zapisywanie...";
+    }
 
     const candidateSchedule = JSON.parse(JSON.stringify(state.schedule));
     editingDayIndices.forEach((dayIndex) => {
@@ -364,6 +592,11 @@ function initializeDayEditor({
         values.statusDay
     );
     if (limitMessage) {
+      isSaving = false;
+      if (saveButton) {
+        saveButton.textContent = "Zapisz";
+      }
+      refreshSaveButton();
       modalUrlopInfo(limitMessage);
       return;
     }
