@@ -62,18 +62,29 @@ function setTodayDate(today, dayStatus) {
   }
 
   if (today.workDay?.status) {
-    const scheduledTime =
-      today.workDay.scheduledTime ??
-      today.workDay.time +
-        (today.higherPower?.status ? today.higherPower.time : 0);
-    document.querySelector("#workDayTime").value = scheduledTime;
+    const workDayTimeInput = document.querySelector("#workDayTime");
+    let workHours = Number(today.workDay.time);
+    if (today.higherPower?.status) {
+      workHours = Math.max(
+        0,
+        workHours ||
+          Math.max(
+            0,
+            Number(today.workDay.scheduledTime) -
+              Number(today.higherPower.time)
+          )
+      );
+    }
+    workDayTimeInput.value = String(Math.min(8, workHours));
   } else if (inferredStatus === "addHours100") {
     document.querySelector("#workDayTime").value = 0;
   }
   document.querySelector("#addHours100").checked =
     Boolean(today.addHours100?.status);
   if (today.addHours100?.status) {
-    document.querySelector("#time100").value = today.addHours100.time;
+    document.querySelector("#time100").value = String(
+      Math.min(12, Math.max(1, Number(today.addHours100.time)))
+    );
   }
 
   ["higherPower", "addHours50", "addHours120"].forEach((key) => {
@@ -83,7 +94,12 @@ function setTodayDate(today, dayStatus) {
     if (item?.status) {
       const timeInputId =
         key === "higherPower" ? "higherPowerTime" : `time${key.slice(8)}`;
-      document.querySelector(`#${timeInputId}`).value = item.time;
+      const timeInput = document.querySelector(`#${timeInputId}`);
+      if (key === "addHours50" || key === "addHours120") {
+        timeInput.value = String(Math.min(8, Math.max(1, Number(item.time))));
+      } else {
+        timeInput.value = item.time;
+      }
     }
   });
 

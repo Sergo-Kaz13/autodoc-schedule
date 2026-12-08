@@ -1,7 +1,7 @@
 "use strict";
 
 import showMonthInfo from "./showMonthInfo.js";
-import switchGreenToOrange from "./switchGreenToOrange.js";
+import { applyShiftRange } from "./generateSecondShiftPlan.js";
 
 function initializeScheduleSettings({
   state,
@@ -20,9 +20,12 @@ function initializeScheduleSettings({
 
   switchShift.addEventListener("change", (event) => {
     const shift = event.target.value;
-    state.schedule[state.year].shift = shift;
-    state.schedule[state.year].months[state.month].shift = shift;
-    switchGreenToOrange(state.schedule, state.year, state.month, true);
+    applyShiftRange(
+      state.schedule,
+      state.year,
+      state.month,
+      shift
+    );
     persistSchedule();
     renderSchedule();
   });

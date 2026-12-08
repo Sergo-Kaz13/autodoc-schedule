@@ -17,6 +17,12 @@
   padding: 0;
 }
 
+:root {
+  --night-shift-color: #c7d2fe;
+  --night-shift-border: #a5b4fc;
+  --night-shift-text: #312e81;
+}
+
 input {
   outline: none;
   border: none;
@@ -241,21 +247,21 @@ select {
 }
 
 .nightShift.scheduleItemWork {
-  background: #6366f1;
-  color: #ffffff;
-  border: 1px solid #4f46e5;
-  box-shadow: inset 0 -3px 0 rgba(49, 46, 129, 0.24);
+  background: var(--night-shift-color);
+  color: var(--night-shift-text);
+  border: 1px solid var(--night-shift-border);
+  box-shadow: inset 0 -3px 0 rgba(49, 46, 129, 0.12);
 }
 
 .nightShift.scheduleItem100 {
-  background: #6366f1;
-  color: #ffffff;
-  border: 1px solid #4f46e5;
+  background: var(--night-shift-color);
+  color: var(--night-shift-text);
+  border: 1px solid var(--night-shift-border);
 }
 
 .nightShift.scheduleItemWork .blockData,
 .nightShift.scheduleItem100 .blockData {
-  color: #ffffff;
+  color: var(--night-shift-text);
 }
 
 .nightShift.scheduleItemWork::after {
@@ -1169,7 +1175,7 @@ select {
 .medicalLeaveOption {
   display: flex;
   align-items: center;
-  min-height: 42px;
+  min-height: 48px;
   gap: 10px;
   padding: 8px 10px;
   border: 1px solid transparent;
@@ -1205,6 +1211,9 @@ select {
 
 .medicalLeaveOption label {
   flex: 1;
+  display: flex;
+  align-items: center;
+  min-height: 32px;
   cursor: inherit;
 }
 
@@ -1446,29 +1455,20 @@ select {
   color: #94a3b8;
 }
 
+#form .workDayHoursField select:disabled {
+  background: #f1f5f9;
+  color: #94a3b8;
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
 .additionalHoursSection {
   margin-top: 14px;
   padding-left: 10px;
   border-left: 2px solid #bfdbfe;
 }
 
-.hoursValidationMessage {
-  margin: 6px 8px 0;
-  color: #b91c1c;
-  font-size: 12px;
-  font-weight: 600;
-}
 
-.additionalHoursSummary {
-  margin: 6px 8px 0;
-  color: #64748b;
-  font-size: 12px;
-  font-weight: 600;
-}
-
-.hoursValidationMessage[hidden] {
-  display: none;
-}
 
 @media (max-width: 600px) {
   .listItemsBlock {
@@ -1538,6 +1538,12 @@ select {
 }
 
 @media (prefers-color-scheme: dark) {
+  :root {
+    --night-shift-color: #818cf8;
+    --night-shift-border: #6366f1;
+    --night-shift-text: #111827;
+  }
+
   .dayEditorHeader,
   .dayEditorFooter,
   .dayEditorSummary {
@@ -1806,7 +1812,7 @@ select {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #6366f1;
+  background: var(--night-shift-color);
   pointer-events: none;
 }
 

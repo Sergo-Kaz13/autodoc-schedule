@@ -75,8 +75,6 @@ function applyDayForm(day, values) {
 
   day.statusDay = appliedStatus;
   workDay.status = isWorkDay;
-  workDay.scheduledTime = isWorkDay ? Number(workDayTime) : 0;
-  workDay.time = workDay.scheduledTime;
   addHours100.status = isWorkDay && Boolean(addHours100Form);
   addHours100.time = addHours100.status ? Number(time100) : 0;
   workHoliday.status = appliedStatus === "workHoliday";
@@ -118,20 +116,11 @@ function applyDayForm(day, values) {
   higherPower.status = Boolean(higherPowerForm) && isWorkDay;
   higherPower.time = higherPower.status ? Number(higherPowerTime) : 0;
 
-  if (higherPower.status) {
-    workDay.time = Math.max(
-      0,
-      workDay.scheduledTime - Number(higherPowerTime)
-    );
-  }
-
-  if (
-    addHours100.status &&
-    addHours100.time >= workDay.scheduledTime &&
-    workDay.scheduledTime > 0
-  ) {
-    workDay.time = 0;
-  }
+  const workHours = isWorkDay ? Number(workDayTime) : 0;
+  workDay.time = workHours;
+  workDay.scheduledTime = isWorkDay
+    ? workHours + (higherPower.status ? higherPower.time : 0)
+    : 0;
 }
 
 export default applyDayForm;

@@ -131,4 +131,94 @@ function setDayShift(dayInfo, statusDay, shift) {
   dayInfo.workShift = isWorkDay ? shift : null;
 }
 
+export function applyShiftRange(schedule, startYear, startMonth, shiftName) {
+  const yearKeys = Object.keys(schedule)
+    .map(Number)
+    .filter((year) => Number.isInteger(year) && year >= startYear)
+    .sort((a, b) => a - b);
+
+  let current = shiftName === "green";
+
+  yearKeys.forEach((year) => {
+    const yearData = schedule[year];
+    if (!yearData?.months) return;
+
+    yearData.shift = shiftName;
+
+    yearData.months.forEach((month, monthIndex) => {
+      if (year === startYear && monthIndex < startMonth) return;
+      month.shift = shiftName;
+
+      if (shiftName === "night") {
+        month.days.forEach((day) => {
+          const { numberDay, dayInfo } = day;
+          const isNightWorkDay = [6, 0, 1, 2, 3].includes(numberDay);
+
+          if (isNightWorkDay && day.statusDay === "weekend") {
+            dayInfo.nightShiftAutoOn = {
+              status: true,
+              previousStatus: "weekend",
+            };
+            day.statusDay = "workDay";
+            dayInfo.weekend.status = false;
+            dayInfo.workDay.status = true;
+            dayInfo.workDay.time = 8;
+            dayInfo.workDay.scheduledTime = 8;
+            setDayShift(dayInfo, "workDay", "night");
+          } else if (
+            !isNightWorkDay &&
+            (day.statusDay === "workDay" || day.statusDay === "addHours100")
+          ) {
+            const hasManualWorkValue =
+              dayInfo.addHours100.status ||
+              dayInfo.addHours50.status ||
+              dayInfo.addHours120.status ||
+              dayInfo.higherPower.status;
+            if (day.statusDay === "workDay" && !hasManualWorkValue) {
+              dayInfo.nightShiftAutoOff = {
+                status: true,
+                previousStatus: "workDay",
+                workDayTime: dayInfo.workDay.time,
+                scheduledTime: dayInfo.workDay.scheduledTime,
+              };
+              day.statusDay = "weekend";
+              dayInfo.workDay.status = false;
+              dayInfo.workDay.time = 0;
+              dayInfo.workDay.scheduledTime = 0;
+              dayInfo.weekend.status = true;
+              dayInfo.workShift = null;
+              dayInfo.backshift.status = false;
+            } else {
+              setDayShift(dayInfo, day.statusDay, "first");
+            }
+          } else {
+            setDayShift(
+              dayInfo,
+              day.statusDay,
+              isNightWorkDay ? "night" : "first"
+            );
+          }
+        });
+        return;
+      }
+
+      month.days.forEach((day) => {
+        restoreNightShiftAutoOff(day);
+        restoreNightShiftAutoOn(day);
+        if (day.numberDay === 5) {
+          current = !current;
+        } else if (
+          current &&
+          day.numberDay !== 5 &&
+          day.numberDay !== 6
+        ) {
+          setDayShift(day.dayInfo, day.statusDay, "second");
+        } else {
+          setDayShift(day.dayInfo, day.statusDay, "first");
+        }
+      });
+    });
+  });
+}
+
 export default generateSecondShiftPlan;

@@ -58,8 +58,7 @@ function initializeDayEditor({
       saveButton.disabled =
         isSaving ||
         !editingDayIndices.length ||
-        !dirty ||
-        Boolean(validateAdditionalHours());
+        !dirty;
     }
     if (resetButton) {
       resetButton.disabled = isSaving || !dirty;
@@ -204,12 +203,6 @@ function initializeDayEditor({
   const workDayControls = form.querySelector("#workDayControls");
   const workDayTimeInput = form.querySelector("#workDayTime");
   const workShiftInputs = form.querySelectorAll('input[name="workShift"]');
-  const additionalHoursMessage = form.querySelector(
-    "#additionalHoursMessage"
-  );
-  const additionalHoursSummary = form.querySelector(
-    "#additionalHoursSummary"
-  );
   const additionalHourOptions = [
     {
       checkbox: form.querySelector("#addHours100"),
@@ -234,44 +227,14 @@ function initializeDayEditor({
       input.checked = false;
     });
     workDayTimeInput.value = "8";
+    workDayTimeInput.disabled = false;
+    delete workDayTimeInput.dataset.baseHours;
+    delete workDayTimeInput.dataset.baseBeforeHundred;
     additionalHourOptions.forEach(({ checkbox, select, initialValue }) => {
       checkbox.checked = false;
       select.value = initialValue;
       select.disabled = true;
     });
-    additionalHoursMessage.hidden = true;
-    additionalHoursMessage.textContent = "";
-    additionalHoursSummary.textContent =
-      "Łącznie dodatkowe godziny: 0 / 24 godz.";
-  }
-
-  function validateAdditionalHours() {
-    const isWorkDay =
-      form.querySelector('input[name="statusDay"]:checked')?.value ===
-      "workDay";
-    const total = additionalHourOptions.reduce(
-      (sum, { checkbox, select }) =>
-        sum + (checkbox.checked ? Number(select.value) : 0),
-      0
-    );
-    const higherPowerTime = form.querySelector("#higherPower").checked
-      ? Number(form.querySelector("#higherPowerTime").value)
-      : 0;
-    const scheduledTime = Number(workDayTimeInput.value);
-    additionalHoursSummary.textContent =
-      `Łącznie dodatkowe godziny: ${total} / 24 godz.`;
-    let message = "";
-
-    if (isWorkDay && total > 24) {
-      message = "Łączna liczba dodatkowych godzin nie może przekraczać 24.";
-    } else if (isWorkDay && higherPowerTime > scheduledTime) {
-      message =
-        "Liczba godzin siły wyższej nie może przekraczać godzin pracy.";
-    }
-
-    additionalHoursMessage.textContent = message;
-    additionalHoursMessage.hidden = !message;
-    return message;
   }
 
   function updateWorkDayOptions() {
@@ -282,6 +245,8 @@ function initializeDayEditor({
     const higherPowerCheckbox = form.querySelector("#higherPower");
     const higherPowerSelect = form.querySelector("#higherPowerTime");
     const time100Select = form.querySelector("#time100");
+    const time50Select = form.querySelector("#time50");
+    const time120Select = form.querySelector("#time120");
     const hasFullDayOvertime = Boolean(addHours100Checkbox.checked);
     const hasHigherPower = Boolean(higherPowerCheckbox.checked);
 
@@ -296,6 +261,59 @@ function initializeDayEditor({
       !isWorkDaySelected || !higherPowerCheckbox.checked;
     time100Select.disabled =
       !isWorkDaySelected || !addHours100Checkbox.checked;
+    if (
+      !time100Select.value ||
+      Number(time100Select.value) > 12
+    ) {
+      time100Select.value = "12";
+    }
+    if (
+      !time50Select.value ||
+      Number(time50Select.value) > 8
+    ) {
+      time50Select.value = "8";
+    }
+    if (
+      !time120Select.value ||
+      Number(time120Select.value) > 8
+    ) {
+      time120Select.value = "8";
+    }
+
+    workDayTimeInput.disabled =
+      !isWorkDaySelected ||
+      hasFullDayOvertime ||
+      hasHigherPower;
+
+    if (isWorkDaySelected && hasFullDayOvertime) {
+      workDayTimeInput.value = "0";
+    } else if (
+      isWorkDaySelected &&
+      hasHigherPower
+    ) {
+      if (!workDayTimeInput.dataset.baseHours) {
+        const currentHours = Number(workDayTimeInput.value || 0);
+        const higherHours = Number(higherPowerSelect.value);
+        workDayTimeInput.dataset.baseHours = String(
+          Math.min(8, currentHours + higherHours)
+        );
+      }
+      const baseHours = Number(workDayTimeInput.dataset.baseHours);
+      const higherHours = Number(higherPowerSelect.value);
+      workDayTimeInput.value = String(
+        Math.max(0, baseHours - higherHours)
+      );
+    } else if (isWorkDaySelected) {
+      const restoredBase =
+        workDayTimeInput.dataset.baseBeforeHundred ||
+        workDayTimeInput.dataset.baseHours;
+      if (restoredBase) {
+        workDayTimeInput.value = String(
+          Math.min(8, Number(restoredBase))
+        );
+      }
+      workDayTimeInput.disabled = false;
+    }
 
     workDayControls.disabled = !isWorkDaySelected;
     workDayOptions.classList.toggle("is-collapsed", !isWorkDaySelected);
@@ -313,7 +331,6 @@ function initializeDayEditor({
     additionalHourOptions.forEach(({ checkbox, select }) => {
       select.disabled = !isWorkDaySelected || !checkbox.checked;
     });
-    validateAdditionalHours();
   }
 
   function updateHospitalSubcategories() {
@@ -394,18 +411,51 @@ function initializeDayEditor({
 
   additionalHourOptions.forEach(({ checkbox, select }) => {
     checkbox.addEventListener("change", () => {
+      if (checkbox.id === "addHours100" && checkbox.checked) {
+        workDayTimeInput.dataset.baseBeforeHundred =
+          workDayTimeInput.dataset.baseHours ||
+          workDayTimeInput.value ||
+          "8";
+      } else if (checkbox.id === "addHours100") {
+        workDayTimeInput.value =
+          workDayTimeInput.dataset.baseBeforeHundred || "8";
+        workDayTimeInput.disabled = false;
+        delete workDayTimeInput.dataset.baseBeforeHundred;
+        delete workDayTimeInput.dataset.baseHours;
+      }
+      if (checkbox.id === "higherPower") {
+        if (checkbox.checked) {
+          if (!workDayTimeInput.dataset.baseHours) {
+            workDayTimeInput.dataset.baseHours =
+              workDayTimeInput.value || "8";
+          }
+        } else {
+          workDayTimeInput.value =
+            workDayTimeInput.dataset.baseHours || workDayTimeInput.value;
+          workDayTimeInput.disabled = false;
+          delete workDayTimeInput.dataset.baseHours;
+        }
+      }
       updateWorkDayOptions();
       updateDayPreview();
       refreshSaveButton();
     });
     select.addEventListener("change", () => {
-      validateAdditionalHours();
+      if (select === form.querySelector("#higherPowerTime")) {
+        updateWorkDayOptions();
+      }
+      if (select === form.querySelector("#time50") ||
+          select === form.querySelector("#time120")) {
+        if (Number(select.value) > 8) select.value = "8";
+      }
       updateDayPreview();
       refreshSaveButton();
     });
   });
   workDayTimeInput.addEventListener("change", () => {
-    validateAdditionalHours();
+    workDayTimeInput.value = String(
+      Math.min(8, Math.max(0, Number(workDayTimeInput.value)))
+    );
     updateDayPreview();
     refreshSaveButton();
   });
@@ -617,7 +667,6 @@ function initializeDayEditor({
     if (isSaving || saveButton.disabled) return;
     const values = Object.fromEntries(new FormData(form).entries());
     if (!editingDayIndices.length) return;
-    if (validateAdditionalHours()) return;
 
     isSaving = true;
     if (saveButton) {
