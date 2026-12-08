@@ -14,6 +14,13 @@ function renderMonthlyHours(month) {
   const bloodDonationRestTime = document.querySelector(
     ".bloodDonationRestTime"
   );
+  const maternityLeaveTime = document.querySelector(".maternityLeaveTime");
+  const parentalLeaveTime = document.querySelector(".parentalLeaveTime");
+  const paternityLeaveTime = document.querySelector(".paternityLeaveTime");
+  const childCareLeaveTime = document.querySelector(".childCareLeaveTime");
+  const careAllowanceTime = document.querySelector(".careAllowanceTime");
+  const specialLeaveTime = document.querySelector(".specialLeaveTime");
+  const unpaidLeaveTime = document.querySelector(".unpaidLeaveTime");
   const allWorkTime = document.querySelector(".hoursWorked");
 
   const allTime = calculateTimeMonth(month);
@@ -35,6 +42,20 @@ function renderMonthlyHours(month) {
   hospitalTime.textContent = allTime.hospitalTime;
   bloodDonationTime.textContent = allTime.bloodDonationTime;
   bloodDonationRestTime.textContent = allTime.bloodDonationRestTime;
+  maternityLeaveTime.textContent =
+    allTime.vacationTypeTime.macierzynski || 0;
+  parentalLeaveTime.textContent =
+    allTime.vacationTypeTime.rodzicielski || 0;
+  paternityLeaveTime.textContent =
+    allTime.vacationTypeTime.ojcowski || 0;
+  childCareLeaveTime.textContent =
+    allTime.vacationTypeTime.opiekaDziecko || 0;
+  careAllowanceTime.textContent =
+    allTime.vacationTypeTime.zasilekOpiekunczy || 0;
+  specialLeaveTime.textContent =
+    allTime.vacationTypeTime.okolicznosciowy || 0;
+  unpaidLeaveTime.textContent =
+    allTime.vacationTypeTime.bezplatny || 0;
   allWorkTime.textContent = sumWorkTime;
 }
 

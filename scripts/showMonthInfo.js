@@ -6,8 +6,29 @@ import calculateTimeMonth from "./calculateTimeMonth.js";
 import getMonths from "./getMonths.js";
 import renderMonthlyHours from "./renderMonthlyHours.js";
 import renderSalaryMonth from "./renderSalaryMonth.js";
+import salarySummaryLabels from "./salarySummaryLabels.js";
 
 const showMonthInfo = (schedule) => {
+  document.querySelectorAll("[data-i18n]").forEach((element) => {
+    const key = element.dataset.i18n;
+    if (salarySummaryLabels[key]) {
+      element.textContent = salarySummaryLabels[key];
+    }
+  });
+
+  const updateSummaryRowStates = () => {
+    document.querySelectorAll("[data-summary-row]").forEach((row) => {
+      const value = row.querySelector("strong");
+      if (!value) return;
+      const text = value.textContent.replace(/\s+/g, " ").trim();
+      const moneyMatch = text.match(/(\d+(?:[.,]\d+)?)\s*zł/i);
+      const isZero =
+        text.includes("—") ||
+        (moneyMatch !== null && Number(moneyMatch[1].replace(",", ".")) === 0);
+      row.classList.toggle("is-zero", isZero);
+    });
+  };
+
   const actualSalaryChecken = document.querySelector("#actualSalary");
   const periodMonths = document.querySelector("#periodMonths");
   const activeYearItem = Number(
@@ -92,6 +113,8 @@ const showMonthInfo = (schedule) => {
         sumSalaryMonth.sumHospitalPrice +
         sumSalaryMonth.sumBloodDonationPrice +
         sumSalaryMonth.sumBloodDonationRestPrice +
+        sumSalaryMonth.sumChildCareLeavePrice +
+        sumSalaryMonth.sumSpecialLeavePrice +
         premiumPay
       ).toFixed(2)
     ) || 0;
@@ -119,13 +142,10 @@ const showMonthInfo = (schedule) => {
   fields.forEach(({ selector, value }) => {
     const element = document.querySelector(selector);
     if (element) {
-      if (selector === ".salaryMonthNetto") {
-        element.textContent = "≈ " + value;
-      } else {
-        element.textContent = value;
-      }
+      element.textContent = value;
     }
   });
+  updateSummaryRowStates();
 
   const yearStatsFields = [
     { selector: ".actualSalaryYearTotal", value: actualSalaryStats.total },

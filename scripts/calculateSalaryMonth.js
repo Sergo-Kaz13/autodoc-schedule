@@ -23,6 +23,13 @@ function calculateSalaryMonth(
     sumHospitalPrice: 0,
     sumBloodDonationPrice: 0,
     sumBloodDonationRestPrice: 0,
+    sumMaternityLeavePrice: 0,
+    sumParentalLeavePrice: 0,
+    sumPaternityLeavePrice: 0,
+    sumChildCareLeavePrice: 0,
+    sumCareAllowancePrice: 0,
+    sumSpecialLeavePrice: 0,
+    sumUnpaidLeavePrice: 0,
   };
   const time = calculateTimeMonth(activeMonth);
 
@@ -93,6 +100,16 @@ function calculateSalaryMonth(
     );
     salary.sumLeaveOnRequestPrice = sumSalaryHoursType(
       time.leaveOnRequestTime,
+      vacationRate,
+      8
+    );
+    salary.sumChildCareLeavePrice = sumSalaryHoursType(
+      time.vacationTypeTime.opiekaDziecko || 0,
+      vacationRate,
+      8
+    );
+    salary.sumSpecialLeavePrice = sumSalaryHoursType(
+      time.vacationTypeTime.okolicznosciowy || 0,
       vacationRate,
       8
     );

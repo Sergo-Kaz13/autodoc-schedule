@@ -514,11 +514,11 @@ select {
 
 /* New styles info start */
 .summary-wrapper {
-  padding: 0.5rem;
+  width: 100%;
+  padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
-  /* background-color: #f9fafb; */
+  gap: 12px;
 }
 .card {
   background: #fff;
@@ -549,6 +549,183 @@ select {
   font-size: 0.75rem;
   color: #888;
   margin-left: 0.5rem;
+}
+
+.salary-summary-card {
+  --summary-radius: 12px;
+  --summary-surface: #ffffff;
+  --summary-text: #1e293b;
+  --summary-muted: #64748b;
+  --summary-divider: #e2e8f0;
+  --summary-soft: #f1f5f9;
+  --summary-button: #e8eef5;
+  --summary-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+  --summary-work: #43a047;
+  --summary-vacation: rgb(59, 130, 246);
+  --summary-day-off: #ef5350;
+  --summary-overtime-100: #f97316;
+  --summary-overtime-50: #f472b6;
+  --summary-overtime-120: #dc2626;
+  --summary-higher-power: #c084fc;
+  --summary-hospital: rgb(153, 153, 255);
+  --summary-zus: #8b5cf6;
+  --summary-blood: #b83250;
+  --summary-blood-rest: #f8dce2;
+  width: 100%;
+  border-radius: var(--summary-radius);
+  padding: 16px;
+  border: 1px solid var(--summary-divider);
+  box-shadow: var(--summary-shadow);
+  background: var(--summary-surface);
+  color: var(--summary-text);
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.salary-summary-card h2 {
+  margin-bottom: 12px;
+  color: var(--summary-text);
+  font-size: 16px;
+  line-height: 1.2;
+  font-weight: 800;
+  text-align: left;
+}
+
+.salary-summary {
+  margin: 0;
+}
+
+.salary-section {
+  display: block;
+  margin-top: 8px;
+}
+
+.salary-section:first-child {
+  margin-top: 0;
+}
+
+.salary-section-title {
+  display: block;
+  margin: 0 0 2px;
+  color: var(--summary-muted);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.salary-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content;
+  align-items: center;
+  gap: 10px;
+  min-height: 36px;
+  padding: 5px 0;
+  border: 0;
+  border-bottom: 1px solid var(--summary-divider);
+  color: var(--summary-text);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.salary-section .salary-row:last-child {
+  border-bottom: 0;
+}
+
+.summary-name {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  gap: 8px;
+  line-height: 1.25;
+}
+
+.summary-dot {
+  width: 8px;
+  height: 8px;
+  flex: 0 0 8px;
+  border-radius: 50%;
+  background: #94a3b8;
+}
+
+.summary-dot.work { background: var(--summary-work); }
+.summary-dot.blood { background: var(--summary-blood); }
+.summary-dot.blood-rest { background: var(--summary-day-off); }
+.summary-dot.overtime100 { background: var(--summary-overtime-100); }
+.summary-dot.overtime50 { background: var(--summary-overtime-50); }
+.summary-dot.overtime120 { background: var(--summary-overtime-120); }
+.summary-dot.higher-power { background: var(--summary-higher-power); }
+.summary-dot.work-holiday,
+.summary-dot.leave-request,
+.summary-dot.birthday,
+.summary-dot.special-leave,
+.summary-dot.unpaid-leave { background: var(--summary-vacation); }
+.summary-dot.maternity,
+.summary-dot.parental,
+.summary-dot.paternity,
+.summary-dot.child-care,
+.summary-dot.care-allowance { background: var(--summary-zus); }
+.summary-dot.hospital { background: var(--summary-hospital); }
+
+.salary-row strong {
+  max-width: 150px;
+  color: var(--summary-text);
+  font-weight: 700;
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.salary-row.is-zero {
+  opacity: 0.48;
+}
+
+.salary-totals {
+  margin-top: 12px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: var(--summary-soft);
+}
+
+.salary-totals .salary-row {
+  min-height: 44px;
+  border-bottom: 1px solid var(--summary-divider);
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.salary-totals .salary-row:last-child {
+  border-bottom: 0;
+}
+
+.salary-totals .salary-row.net {
+  color: var(--summary-work);
+  font-size: 17px;
+}
+
+.salary-totals .net strong {
+  color: var(--summary-work);
+  font-size: 19px;
+}
+
+.premium-edit-button {
+  width: 32px;
+  height: 32px;
+  margin-left: 6px;
+  border: 1px solid var(--summary-divider);
+  border-radius: 8px;
+  background: var(--summary-button);
+  color: var(--summary-muted);
+  cursor: pointer;
+  line-height: 1;
+  transition: background 150ms ease, color 150ms ease;
+}
+
+.premium-edit-button:hover,
+.premium-edit-button:focus-visible {
+  background: var(--summary-vacation);
+  color: #ffffff;
+  outline: 2px solid var(--summary-vacation);
+  outline-offset: 2px;
 }
 /* New styles info end */
 
@@ -1789,6 +1966,84 @@ select {
 
 .activeYearSalaryStats {
   display: block;
+}
+
+@media (prefers-color-scheme: dark) {
+  .salary-summary-card {
+    --summary-surface: #111827;
+    --summary-text: #f1f5f9;
+    --summary-muted: #94a3b8;
+    --summary-divider: #334155;
+    --summary-soft: #1e293b;
+    --summary-button: #1e293b;
+    --summary-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
+    border-color: var(--summary-divider);
+    background: var(--summary-surface);
+  }
+
+  .salary-summary-card h2,
+  .salary-row strong,
+  .salary-row {
+    color: var(--summary-text);
+  }
+
+  .salary-section-title {
+    color: var(--summary-muted);
+  }
+
+  .salary-row {
+    border-bottom-color: var(--summary-divider);
+  }
+
+  .salary-totals {
+    background: var(--summary-soft);
+  }
+
+  .salary-totals .salary-row {
+    border-bottom-color: var(--summary-divider);
+  }
+
+  .salary-totals .salary-row.net,
+  .salary-totals .net strong {
+    color: var(--summary-work);
+  }
+
+  .premium-edit-button {
+    border-color: var(--summary-divider);
+    background: var(--summary-button);
+    color: var(--summary-text);
+  }
+}
+
+@media (max-width: 380px) {
+  .salary-summary-card {
+    padding: 12px;
+  }
+
+  .salary-row {
+    gap: 6px;
+    font-size: 12px;
+  }
+
+  .summary-name {
+    gap: 6px;
+  }
+
+  .salary-row strong {
+    max-width: 120px;
+  }
+
+  .salary-totals {
+    padding-inline: 8px;
+  }
+
+  .salary-totals .salary-row.net {
+    font-size: 15px;
+  }
+
+  .salary-totals .net strong {
+    font-size: 17px;
+  }
 }
 
 .shift {

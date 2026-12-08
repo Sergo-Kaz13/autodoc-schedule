@@ -576,109 +576,115 @@
       <div class="statisticsBoard summary-wrapper">
         <span id="widthCalculator"></span>
         <!-- Зарплата за місяць start -->
-        <section class="card">
-          <h2>Заробітна плата</h2>
-          <div class="row">
-            <span>Робочі годи:</span>
-            <strong
-              ><span class="workDayTime">0</span> год. /
-              <span class="workPrice">0</span> zł</strong
-            >
-          </div>
-          <div class="row">
-            <span>Понаднормові 100%:</span>
-            <strong
-              ><span class="dayTime100">0</span> год. /
-              <span class="time100Price">00.00</span> zł</strong
-            >
-          </div>
-          <div class="row">
-            <span>Понаднормові 50%:</span>
-            <strong
-              ><span class="dayTime50">0</span> год. /
-              <span class="time50Price">00.00</span> zł</strong
-            >
-          </div>
-          <div class="row">
-            <span>Понаднормові 120%:</span>
-            <strong
-              ><span class="dayTime120">0</span> год. /
-              <span class="time120Price">00.00</span> zł</strong
-            >
-          </div>
-          <div class="row">
-            <span>Вища сила:</span>
-            <strong
-              ><span class="higherPowerTime">0</span> год. /
-              <span class="higherPowerPrice">00.00</span> zł</strong
-            >
-          </div>
-          <div class="row">
-            <span>Відпустка до ДН:</span>
-            <strong
-              ><span class="birthdayTime">0</span> дн. /
-              <span class="birthdayPrice">00.00</span> zł</strong
-            >
-          </div>
-          <div class="row">
-            <span>Відпустка:</span>
-            <strong
-              ><span class="workHolidayTime">0</span> дн. /
-              <span class="workHolidayPrice">00.00</span> zł</strong
-            >
-          </div>
-          <div class="row">
-            <span>Відпустка на вимогу:</span>
-            <strong
-              ><span class="leaveOnRequestTime">0</span> дн. /
-              <span class="leaveOnRequestPrice">00.00</span> zł</strong
-            >
-          </div>
-          <div class="row">
-            <span>Лікарняний:</span>
-            <strong
-              ><span class="hospitalTime">0</span> дн. /
-              <span class="hospitalPrice">00.00</span> zł</strong
-            >
-          </div>
-          <div class="row">
-            <span>День здачі крові:</span>
-            <strong
-              ><span class="bloodDonationTime">0</span> дн. /
-              <span class="bloodDonationPrice">00.00</span> zł</strong
-            >
-          </div>
-          <div class="row">
-            <span>Вихідний після здачі крові:</span>
-            <strong
-              ><span class="bloodDonationRestTime">0</span> дн. /
-              <span class="bloodDonationRestPrice">00.00</span> zł</strong
-            >
-          </div>
-          <div class="row">
-            <span>Премія:</span>
-            <strong
-              ><span class="editPremium">
-                <span class="editPremiumSpan">0</span>
-              </span>
-              zł 🖋</strong
-            >
-          </div>
-          <div class="row total">
-            <span>Усього:</span>
-            <strong>
-              <span class="hoursWorked">0</span> год. /
-              <span class="grossSalary">0</span> zł</strong
-            >
-          </div>
-          <div class="row net">
-            <span>Нетто:</span>
-            <strong><span class="salaryMonthNetto">0</span> zł</strong>
-          </div>
+        <section class="card salary-summary-card">
+          <h2 data-i18n="wynagrodzenie">Wynagrodzenie</h2>
+          <dl class="salary-summary">
+            <div class="salary-section">
+              <dt class="salary-section-title" data-i18n="workTime">Czas pracy</dt>
+              <dd class="salary-row" data-summary-row>
+                <span class="summary-name"><span class="summary-dot work"></span><span data-i18n="workDay">Godziny pracy</span></span>
+                <strong><span class="workDayTime">0</span> godz. / <span class="workPrice">0</span> zł</strong>
+              </dd>
+              <dd class="salary-row" data-summary-row>
+                <span class="summary-name"><span class="summary-dot overtime100"></span><span data-i18n="overtime100">Nadgodziny 100%</span></span>
+                <strong><span class="dayTime100">0</span> godz. / <span class="time100Price">00.00</span> zł</strong>
+              </dd>
+              <dd class="salary-row" data-summary-row>
+                <span class="summary-name"><span class="summary-dot overtime50"></span><span data-i18n="overtime50">Nadgodziny 50%</span></span>
+                <strong><span class="dayTime50">0</span> godz. / <span class="time50Price">00.00</span> zł</strong>
+              </dd>
+              <dd class="salary-row" data-summary-row>
+                <span class="summary-name"><span class="summary-dot overtime120"></span><span data-i18n="overtime120">Nadgodziny 120%</span></span>
+                <strong><span class="dayTime120">0</span> godz. / <span class="time120Price">00.00</span> zł</strong>
+              </dd>
+              <dd class="salary-row" data-summary-row>
+                <span class="summary-name"><span class="summary-dot higher-power"></span><span data-i18n="higherPower">Siła wyższa</span></span>
+                <strong><span class="higherPowerTime">0</span> godz. / <span class="higherPowerPrice">00.00</span> zł</strong>
+              </dd>
+            </div>
+
+            <div class="salary-section">
+              <dt class="salary-section-title" data-i18n="absences">Nieobecności</dt>
+              <dd class="salary-row" data-summary-row>
+                <span class="summary-name"><span class="summary-dot work-holiday"></span><span data-i18n="workHolidayLeave">Urlop wypoczynkowy</span></span>
+                <strong><span class="workHolidayTime">0</span> dn. / <span class="workHolidayPrice">00.00</span> zł</strong>
+              </dd>
+              <dd class="salary-row" data-summary-row>
+                <span class="summary-name"><span class="summary-dot leave-request"></span><span data-i18n="leaveOnRequest">Urlop na żądanie</span></span>
+                <strong><span class="leaveOnRequestTime">0</span> dn. / <span class="leaveOnRequestPrice">00.00</span> zł</strong>
+              </dd>
+              <dd class="salary-row" data-summary-row>
+                <span class="summary-name"><span class="summary-dot birthday"></span><span data-i18n="birthdayLeave">Urlop urodzinowy</span></span>
+                <strong><span class="birthdayTime">0</span> dn. / <span class="birthdayPrice">00.00</span> zł</strong>
+              </dd>
+              <dd class="salary-row" data-summary-row>
+                <span class="summary-name"><span class="summary-dot special-leave"></span><span data-i18n="specialLeave">Urlop okolicznościowy</span></span>
+                <strong><span class="specialLeaveTime">0</span> dn. / <span class="specialLeavePrice">0</span> zł</strong>
+              </dd>
+              <dd class="salary-row" data-summary-row>
+                <span class="summary-name"><span class="summary-dot unpaid-leave"></span><span data-i18n="unpaidLeave">Urlop bezpłatny</span></span>
+                <strong><span class="unpaidLeaveTime">0</span> dn. / 0 zł</strong>
+              </dd>
+              <dd class="salary-row" data-summary-row>
+                <span class="summary-name"><span class="summary-dot maternity"></span><span data-i18n="maternityLeave">Urlop macierzyński</span></span>
+                <strong><span class="maternityLeaveTime">0</span> dn. / —</strong>
+              </dd>
+              <dd class="salary-row" data-summary-row>
+                <span class="summary-name"><span class="summary-dot parental"></span><span data-i18n="parentalLeave">Urlop rodzicielski</span></span>
+                <strong><span class="parentalLeaveTime">0</span> dn. / —</strong>
+              </dd>
+              <dd class="salary-row" data-summary-row>
+                <span class="summary-name"><span class="summary-dot paternity"></span><span data-i18n="paternityLeave">Urlop ojcowski</span></span>
+                <strong><span class="paternityLeaveTime">0</span> dn. / —</strong>
+              </dd>
+              <dd class="salary-row" data-summary-row>
+                <span class="summary-name"><span class="summary-dot child-care"></span><span data-i18n="childCareLeave">Opieka nad dzieckiem (art. 188)</span></span>
+                <strong><span class="childCareLeaveTime">0</span> / 2 dn. / <span class="childCareLeavePrice">0</span> zł</strong>
+              </dd>
+              <dd class="salary-row" data-summary-row>
+                <span class="summary-name"><span class="summary-dot care-allowance"></span><span data-i18n="careAllowance">Zasiłek opiekuńczy</span></span>
+                <strong><span class="careAllowanceTime">0</span> dn. / —</strong>
+              </dd>
+              <dd class="salary-row" data-summary-row>
+                <span class="summary-name"><span class="summary-dot hospital"></span><span data-i18n="hospitalLeave">Zwolnienie lekarskie (L4)</span></span>
+                <strong><span class="hospitalTime">0</span> dn. / <span class="hospitalPrice">00.00</span> zł</strong>
+              </dd>
+              <dd class="salary-row" data-summary-row>
+                <span class="summary-name"><span class="summary-dot blood"></span><span data-i18n="bloodDonation">Dzień oddania krwi</span></span>
+                <strong><span class="bloodDonationTime">0</span> dn. / <span class="bloodDonationPrice">00.00</span> zł</strong>
+              </dd>
+              <dd class="salary-row" data-summary-row>
+                <span class="summary-name"><span class="summary-dot blood-rest"></span><span data-i18n="bloodDonationRest">Dzień wolny po oddaniu krwi</span></span>
+                <strong><span class="bloodDonationRestTime">0</span> dn. / <span class="bloodDonationRestPrice">00.00</span> zł</strong>
+              </dd>
+            </div>
+
+            <div class="salary-section salary-additions">
+              <dt class="salary-section-title" data-i18n="additions">Dodatki</dt>
+              <dd class="salary-row premium-row" data-summary-row>
+                <span class="summary-name"><span data-i18n="premium">Premia</span></span>
+                <strong>
+                  <span class="editPremium"><span class="editPremiumSpan">0</span></span> zł
+                  <button type="button" class="premium-edit-button" aria-label="Edytuj premię">✎</button>
+                </strong>
+              </dd>
+            </div>
+
+            <div class="salary-totals">
+              <div class="salary-row total" data-summary-row>
+                <span data-i18n="razem">Razem</span>
+                <strong><span class="hoursWorked">0</span> godz. / <span class="grossSalary">0</span> zł</strong>
+              </div>
+              <div class="salary-row net">
+                <span data-i18n="netto">Netto</span>
+                <strong>≈ <span class="salaryMonthNetto">0</span> zł</strong>
+              </div>
+            </div>
+          </dl>
           <!-- block salary -->
           <div class="actualSalary">
             <div class="row">
-              <span>Фактична з/п:</span>
+              <span data-i18n="actualSalary">Faktyczne wynagrodzenie:</span>
               <strong
                 ><span class="editActualSalary">
                   <span class="editActualSalarySpan">0</span>
@@ -687,7 +693,7 @@
               >
             </div>
             <div class="row">
-              <span>Різниця:</span>
+              <span data-i18n="salaryDifference">Różnica:</span>
               <strong><span class="salaryDifference">0</span> zł</strong>
             </div>
           </div>
